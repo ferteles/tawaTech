@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Abertura from '../../components/Abertura.astro';
+import Camadas from '../../components/Camadas.astro';
+import ChamadaGratis from '../../components/ChamadaGratis.astro';
 import Contato from '../../components/Contato.astro';
 import { grupos, linkServico } from '../../data/servicos';
 
@@ -23,13 +25,15 @@ const dados = [
 ];
 ---
 <Base titulo={`${s.seo.titulo} | TauáTech`} descricao={s.seo.descricao} dados={dados}>
-  <Abertura destaque={s.camadas}>
+  <Abertura>
     <nav class="trilha" aria-label="Você está em"><a href="/servicos">Serviços</a> / {grupo.nome}</nav>
     <h1>{s.nome}</h1>
     <p class="problema">{s.problema}</p>
     <p class="lead">{s.descricao}</p>
     <div class="acoes"><a class="bt" href="#contato">Conversar sobre {s.emFrase}</a></div>
+    <Camadas slot="painel" destaque={s.camadas} />
   </Abertura>
+  {s.slug === 'sites-e-portais' && <ChamadaGratis />}
 
   <section class="sec w colunas">
     <div>

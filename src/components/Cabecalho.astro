@@ -1,14 +1,14 @@
 ---
 import Logo from './Logo.astro';
-import IconeWhatsApp from './IconeWhatsApp.astro';
-import { linkWhatsApp } from '../data/empresa';
+import { criador } from '../data/criador';
 import { caminhoLimpo } from '../data/rotas';
 
 const links = [
+  ['Site grátis', '/#gratis'],
   ['Serviços', '/servicos'],
-  ['Tauá', '/#taua'],
   ['Como trabalhamos', '/#processo'],
   ['Sobre', '/#sobre'],
+  ['Contato', '/#contato'],
 ];
 const aqui = caminhoLimpo(Astro.url.pathname);
 const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href + '/') ? 'true' : undefined);
@@ -19,7 +19,7 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
     <nav id="menu" aria-label="Principal">
       {links.map(([nome, href]) => <a class="traco" href={href} aria-current={marca(href)}>{nome}</a>)}
     </nav>
-    <a class="bt" href={linkWhatsApp()} target="_blank" rel="noopener"><IconeWhatsApp />WhatsApp</a>
+    <a class="bt" href={criador.novoSite}>Criar site<span>&nbsp;grátis</span></a>
     <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 6h20M2 12h20M2 18h20" /></svg>
     </button>
@@ -32,7 +32,8 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
   nav { display: flex; gap: 4px; margin-left: auto; }
   nav a { padding: 12px; font-size: 16px; }
   nav a[aria-current] { font-weight: 700; }
-  .bt { min-height: 44px; padding: 8px 16px; font-size: 16px; }
+  .bt { gap: 0; min-height: 44px; padding: 8px 16px; font-size: 16px; }
+  @media (max-width: 380px) { .bt span { display: none; } }
   button { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: inherit; cursor: pointer; }
   @media (max-width: 1000px) {
     .w { gap: 12px; }

@@ -1,0 +1,49 @@
+---
+import { criador, extras } from '../data/criador';
+---
+<section class="sec w" id="gratis">
+  <h2>Grátis até o download. O resto, só se você quiser.</h2>
+  <div class="grade">
+    <div class="gratis vermelho">
+      <h3>Site grátis</h3>
+      <p class="preco">R$ 0</p>
+      <ul>{criador.gratis.map((g) => <li>{g}</li>)}</ul>
+      <a class="bt" href={criador.novoSite}>Criar site grátis</a>
+    </div>
+    <div class="extras">
+      <h3>Extras pagos</h3>
+      <p>Seu site já está pronto e você quer ir além. Contrate um ou todos, e saiba o valor antes.</p>
+      <ul>
+        {extras.map((e) => (
+          <li>
+            <div><h4>{e.nome}</h4><p>{e.texto}</p></div>
+            <a class="bt bt--vazado" href="#contato" data-assunto={e.assunto}>{e.botao}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 { max-width: 22ch; }
+  .grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: 56px; }
+  .grade > div { padding: clamp(24px, 3.4vw, 48px); }
+  h3 { font-size: clamp(24px, 2.2vw, 30px); }
+  .gratis { display: flex; flex-direction: column; align-items: flex-start; background: var(--carmim); color: #fff; }
+  .preco { margin: 12px 0 20px; font-weight: 700; font-size: clamp(64px, 8vw, 112px); line-height: 1; letter-spacing: -0.05em; }
+  .gratis li { position: relative; margin-top: 10px; padding-left: 26px; }
+  .gratis li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 12px; height: 7px; background: #fff; transform: skewX(-45deg); }
+  .gratis .bt { margin-top: auto; background: #fff; color: var(--grafite); }
+  .gratis ul { margin-bottom: 36px; }
+  .gratis .bt:hover { background: var(--grafite); color: #fff; }
+  .extras { background: var(--branco); }
+  .extras > p { margin-top: 12px; color: var(--chumbo); }
+  .extras li { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px 32px; align-items: center; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--linha); }
+  h4 { font-size: 21px; line-height: 1.25; }
+  li p { margin-top: 6px; color: var(--chumbo); font-size: 16px; }
+  .extras .bt { padding-inline: 14px; }
+  @media (max-width: 1100px) { .extras li { grid-template-columns: minmax(0, 1fr); } .extras .bt { justify-self: start; padding-inline: 24px; } }
+  @media (max-width: 860px) { .grade { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .bt { width: 100%; } }
+</style>

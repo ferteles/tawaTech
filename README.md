@@ -16,6 +16,7 @@ Precisa do Node 22.22 ou mais novo.
 | O quê | Arquivo |
 |---|---|
 | Textos dos serviços (home, páginas e formulário) | `src/data/servicos.ts` |
+| Site grátis, extras pagos e endereço do app | `src/data/criador.ts` |
 | WhatsApp, e-mail, razão social e CNPJ | `src/data/empresa.ts` |
 | Seções da home | `src/pages/index.astro` e `src/components/` |
 | Página de cada serviço | `src/pages/servicos/[slug].astro` |

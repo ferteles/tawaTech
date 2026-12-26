@@ -1,13 +1,10 @@
 ---
-import Camadas from './Camadas.astro';
-import type { Camada } from '../data/servicos';
-
-interface Props { destaque?: Camada[] }
-const { destaque } = Astro.props;
+interface Props { sangrado?: boolean }
+const { sangrado = false } = Astro.props;
 ---
 <section class="abertura">
   <div class="texto"><slot /></div>
-  <div class="painel escuro"><Camadas destaque={destaque} /></div>
+  <div class:list={['painel', 'escuro', { sangrado }]}><slot name="painel" /></div>
 </section>
 
 <style>
@@ -18,8 +15,10 @@ const { destaque } = Astro.props;
     padding-inline: max(var(--margem), calc((100vw - var(--largura)) / 2 + var(--margem))) clamp(24px, 4vw, 64px);
   }
   .painel { display: grid; place-items: center; padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 48px); }
+  .sangrado { position: relative; padding: 0; overflow: hidden; }
   @media (max-width: 760px) {
     .abertura { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .texto { padding: 40px var(--margem); }
+    .sangrado { height: 340px; }
   }
 </style>

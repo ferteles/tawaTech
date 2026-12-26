@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { empresa, linkWhatsApp } from '../data/empresa';
+import { criador } from '../data/criador';
 import { grupos, linkServico } from '../data/servicos';
 ---
 <footer>
@@ -8,8 +9,13 @@ import { grupos, linkServico } from '../data/servicos';
     <div class="grade">
       <div class="marca">
         <Logo />
-        <p>Seu site, sua loja e seus sistemas funcionando juntos.</p>
+        <p>Site grátis para começar. Serviços sob medida para crescer.</p>
       </div>
+      <nav aria-label="Site grátis">
+        <h2>Site</h2>
+        <a class="traco" href={criador.novoSite}>Criar site grátis</a>
+        <a class="traco" href="/#gratis">Domínio e publicação</a>
+      </nav>
       {grupos.map((g) => (
         <nav aria-label={`Serviços: ${g.nome}`}>
           <h2>{g.nome}</h2>
@@ -28,7 +34,7 @@ import { grupos, linkServico } from '../data/servicos';
 
 <style>
   footer { padding-block: 56px; }
-  .grade { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 32px; }
+  .grade { display: grid; grid-template-columns: 1.2fr repeat(5, 1fr); gap: 32px; }
   .marca p { max-width: 26ch; margin-top: 12px; }
   h2 { margin-bottom: 8px; font-size: 17px; letter-spacing: 0; }
   nav a, .grade > div > .traco { display: block; padding: 9px 0; font-size: 16px; line-height: 1.4; }

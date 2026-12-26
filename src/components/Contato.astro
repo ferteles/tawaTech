@@ -1,6 +1,7 @@
 ---
 import IconeWhatsApp from './IconeWhatsApp.astro';
-import { ASSUNTO_TAUA, empresa, linkWhatsApp } from '../data/empresa';
+import { empresa, linkWhatsApp } from '../data/empresa';
+import { assuntosSite } from '../data/criador';
 import { grupos } from '../data/servicos';
 
 interface Props { assunto?: string }
@@ -21,10 +22,10 @@ const inicial = linkWhatsApp(assunto ? `Olá! Quero conversar sobre: ${assunto}.
       <label for="assunto">Assunto
         <select id="assunto">
           <option value="">Ainda não sei</option>
+          <optgroup label="Site grátis e extras">{assuntosSite.map((a) => <option>{a}</option>)}</optgroup>
           {grupos.map((g) => (
             <optgroup label={g.nome}>{g.servicos.map((s) => <option selected={s.nome === assunto}>{s.nome}</option>)}</optgroup>
           ))}
-          <option>{ASSUNTO_TAUA}</option>
         </select>
       </label>
       <label for="nome">Seu nome<input id="nome" autocomplete="name" /></label>

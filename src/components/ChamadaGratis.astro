@@ -1,0 +1,17 @@
+---
+import { criador } from '../data/criador';
+---
+<aside class="branco" aria-label="Site grátis">
+  <div class="w">
+    <div><h2>Só precisa de um site simples?</h2><p>Crie o seu na Tauá e baixe pronto, sem pagar nada.</p></div>
+    <a class="bt" href={criador.novoSite}>Criar site grátis</a>
+  </div>
+</aside>
+
+<style>
+  .branco { background: var(--branco); }
+  .w { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-block: 36px; }
+  h2 { font-size: clamp(23px, 2vw, 28px); }
+  p { margin-top: 6px; color: var(--chumbo); }
+  @media (max-width: 760px) { .bt { width: 100%; } }
+</style>

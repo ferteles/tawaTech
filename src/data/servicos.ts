@@ -36,9 +36,9 @@ export const grupos: Grupo[] = [
         slug: 'sites-e-portais',
         nome: 'Sites e portais',
         emFrase: 'sites e portais',
-        problema: 'Ninguém chega até a empresa pelo site.',
+        problema: 'Um site simples não dá conta do que a empresa precisa.',
         descricao:
-          'Site institucional, página de campanha ou portal com área restrita. Com um painel para a sua equipe atualizar quando quiser.',
+          'Site ou portal feito do zero para a sua marca, com área restrita quando precisa e um painel para a sua equipe atualizar.',
         recebe: ['Design feito para a sua marca', 'Painel para editar textos e páginas', 'Área com login, quando precisa', 'SEO e carregamento rápido'],
         quando: [
           'O site atual não explica o que a empresa faz hoje.',
@@ -47,7 +47,7 @@ export const grupos: Grupo[] = [
         ],
         prepare: ['O que a pessoa deve fazer depois de ver o site', 'Quem vai atualizar o conteúdo', 'Sites de que você gosta e de que não gosta'],
         camadas: [0],
-        seo: { titulo: 'Criação de sites e portais', descricao: 'Sites institucionais, páginas de campanha e portais com área restrita, com painel para a sua equipe atualizar o conteúdo.' },
+        seo: { titulo: 'Sites e portais sob medida', descricao: 'Sites e portais feitos do zero para a sua marca, com área restrita e painel para a sua equipe atualizar o conteúdo.' },
       },
       {
         slug: 'lojas-virtuais',

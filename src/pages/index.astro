@@ -1,30 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
 import Abertura from '../components/Abertura.astro';
+import Mural from '../components/Mural.astro';
+import PedirSite from '../components/PedirSite.astro';
+import GratisEExtras from '../components/GratisEExtras.astro';
+import AlemDoSite from '../components/AlemDoSite.astro';
 import Servicos from '../components/Servicos.astro';
-import Taua from '../components/Taua.astro';
 import Processo from '../components/Processo.astro';
 import Sobre from '../components/Sobre.astro';
 import Contato from '../components/Contato.astro';
 
+// Ordem da home: site grátis, extras pagos do site, serviços sob medida.
 // A seção de projetos entra entre Processo e Sobre quando houver casos reais aprovados.
 const dados = [{ '@type': 'WebSite', url: 'https://tauatech.com', name: 'TauáTech', inLanguage: 'pt-BR', publisher: { '@id': 'https://tauatech.com/#empresa' } }];
 ---
 <Base
-  titulo="TauáTech | Sites, lojas, sistemas e integrações"
-  descricao="A TauáTech projeta e desenvolve software para empresas: sites, lojas virtuais, sistemas, aplicativos, integrações, automação, dados e manutenção."
+  titulo="Crie seu site grátis | TauáTech"
+  descricao="Escolha entre 106 templates, mude tudo conversando com a IA e baixe seu site grátis. Domínio, publicação e serviços sob medida, só se você quiser."
   dados={dados}
 >
-  <Abertura>
-    <h1>Seu site, sua loja e seus sistemas funcionando juntos.</h1>
-    <p class="lead">A TauáTech projeta e desenvolve software para empresas, da página que o cliente vê até o servidor.</p>
-    <div class="acoes">
-      <a class="bt" href="#contato">Contar o que preciso</a>
-      <a class="bt bt--vazado" href="#servicos">Ver os serviços</a>
-    </div>
+  <Abertura sangrado>
+    <h1>Crie seu site grátis.</h1>
+    <p class="lead">Conte o que a sua empresa faz, escolha um template e mude textos, cores e fotos conversando com a IA. Depois é só baixar.</p>
+    <PedirSite />
+    <Mural slot="painel" />
   </Abertura>
+  <GratisEExtras />
+  <AlemDoSite />
   <Servicos />
-  <Taua />
   <Processo />
   <Sobre />
   <Contato />

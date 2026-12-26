@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ChamadaGratis from '../../components/ChamadaGratis.astro';
 import Contato from '../../components/Contato.astro';
 import { grupos, linkServico } from '../../data/servicos';
 ---
@@ -11,6 +12,8 @@ import { grupos, linkServico } from '../../data/servicos';
     <h1>Serviços</h1>
     <p class="lead">Criar o que o seu cliente usa, conectar os sistemas por trás e cuidar para tudo continuar no ar.</p>
   </section>
+  <ChamadaGratis />
+  <div class="fim"></div>
   {grupos.map((g) => (
     <section class="grupo w">
       <div><h2>{g.nome}</h2><p>{g.resumo}</p></div>

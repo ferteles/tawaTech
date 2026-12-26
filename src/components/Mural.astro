@@ -1,0 +1,34 @@
+---
+/** Duas colunas de templates desencontradas, cortadas pelas bordas do painel. */
+import { Image } from 'astro:assets';
+import { criador } from '../data/criador';
+import bakery from '../assets/taua/bakery.webp';
+import lawFirm from '../assets/taua/law-firm.webp';
+import veterinary from '../assets/taua/veterinary.webp';
+import coffee from '../assets/taua/coffee-roaster.webp';
+import pizzeria from '../assets/taua/pizzeria.webp';
+import restaurant from '../assets/taua/restaurant.webp';
+import florist from '../assets/taua/florist.webp';
+import architecture from '../assets/taua/architecture.webp';
+
+const colunas = [[florist, bakery, lawFirm, restaurant], [coffee, pizzeria, veterinary, architecture]];
+---
+<div class="mural" role="img" aria-label={`Oito dos ${criador.templates} templates: floricultura, padaria, advocacia, restaurante, torrefação de café, pizzaria, veterinária e arquitetura.`}>
+  {colunas.map((c) => (
+    <div>{c.map((img) => <Image src={img} alt="" loading="eager" widths={[240, 480, 720]} sizes="(max-width: 760px) 50vw, 26vw" />)}</div>
+  ))}
+</div>
+
+<style>
+  .mural { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-inline: 14px; }
+  .mural div { display: grid; gap: 14px; align-content: center; }
+  .mural div:first-child { transform: translateY(-9%); }
+  .mural div:last-child { transform: translateY(5%); }
+  img { width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mural div { animation: sobe 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .mural div:last-child { animation-name: desce; }
+    @keyframes sobe { from { transform: translateY(2%); } }
+    @keyframes desce { from { transform: translateY(-6%); } }
+  }
+</style>

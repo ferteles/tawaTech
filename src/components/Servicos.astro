@@ -2,14 +2,14 @@
 import { grupos, linkServico } from '../data/servicos';
 ---
 <section class="sec w" id="servicos">
-  <h2>O que a gente faz</h2>
-  <p class="lead">Nove serviços, da primeira página ao servidor. Comece pelo problema que parece com o seu.</p>
+  <h2>Serviços sob medida</h2>
+  <p class="lead">Nove serviços, da loja ao servidor. Comece pelo problema que parece com o seu.</p>
   {grupos.map((g, gi) => (
     <div class="grupo">
       <div class="nome"><h3>{g.nome}</h3><p>{g.resumo}</p></div>
       <div>
         {g.servicos.map((s, i) => (
-          <details name="servico" open={gi === 0 && i === 0}>
+          <details name="servico" open={gi === 0 && i === 1}>
             <summary><span class="titulo">{s.nome}</span><span class="problema">{s.problema}</span><i aria-hidden="true"></i></summary>
             <div class="dentro">
               <p>{s.descricao}</p>
