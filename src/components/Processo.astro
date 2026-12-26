@@ -1,0 +1,33 @@
+---
+const etapas = [
+  ['Conversa', 'Você conta o problema e a gente faz perguntas.'],
+  ['Proposta', 'O que será feito, em quanto tempo e por quanto.'],
+  ['Desenvolvimento', 'Você testa cada parte assim que ela fica pronta.'],
+  ['Lançamento', 'Publicação, treinamento e documentação.'],
+  ['Acompanhamento', 'Correções e melhorias a partir do uso real.'],
+];
+---
+<section class="sec w" id="processo">
+  <h2>Como trabalhamos</h2>
+  <p class="lead">Cinco etapas, com a sua participação em todas.</p>
+  <ol>{etapas.map(([nome, texto]) => <li><h3>{nome}</h3><p>{texto}</p></li>)}</ol>
+</section>
+
+<style>
+  ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 20px; margin-top: 56px; }
+  li { position: relative; padding-top: 36px; }
+  li::before { content: ''; position: absolute; inset: 0 -20px auto 0; height: 14px; background: var(--vermelho); }
+  li:nth-child(even)::before { background: var(--carmim); }
+  li:first-child::before { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+  li:last-child::before { right: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+  h3 { font-size: clamp(19px, 1.7vw, 24px); }
+  p:not(.lead) { margin-top: 10px; color: var(--chumbo); font-size: 16px; }
+  @media (max-width: 1000px) {
+    ol { grid-template-columns: minmax(0, 1fr); }
+    li { padding: 0 0 32px 40px; }
+    h3 { font-size: 24px; }
+    li::before, li:last-child::before { inset: 0 auto 0 0; width: 14px; height: auto; }
+    li:first-child::before { clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 100%); }
+    li:last-child::before { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 0 100%); }
+  }
+</style>

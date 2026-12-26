@@ -1,0 +1,30 @@
+---
+import { empresa } from '../data/empresa';
+const fatos = [
+  ['Empresa', empresa.razaoSocial],
+  ['Atendimento', 'Brasil'],
+  ['Web', 'React, Next.js, TypeScript'],
+  ['Aplicativos', 'iPhone e Android'],
+  ['Servidor e dados', 'Node.js, APIs, Analytics, BI'],
+];
+---
+<section class="branco sec" id="sobre">
+  <div class="w">
+    <div>
+      <h2>Engenharia e produto, juntos</h2>
+      <p class="lead">A complexidade fica no código, longe de quem usa.</p>
+      <p class="texto">Criamos soluções técnicas para problemas específicos: sistemas estáveis, fáceis de usar e prontos para crescer com o negócio.</p>
+    </div>
+    <dl>{fatos.map(([nome, valor]) => <div><dt>{nome}</dt><dd>{valor}</dd></div>)}</dl>
+  </div>
+</section>
+
+<style>
+  .branco { background: var(--branco); }
+  .w { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; }
+  .texto { margin-top: 16px; }
+  dl div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--linha); }
+  dt { font-weight: 700; }
+  dd { color: var(--chumbo); }
+  @media (max-width: 1000px) { .w { grid-template-columns: minmax(0, 1fr); } }
+</style>

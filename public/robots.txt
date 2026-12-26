@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tauatech.com/sitemap.xml
+Sitemap: https://tauatech.com/sitemap-index.xml

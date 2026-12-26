@@ -1,0 +1,113 @@
+---
+/**
+ * O desenho da TauáTech: cinco camadas de um software, ligadas por uma fita com as dobras da logo.
+ * Sem `destaque`, é a versão da home, com links. Com `destaque`, só as camadas do serviço ficam claras.
+ */
+import { linkServico, type Camada } from '../data/servicos';
+
+interface Props { destaque?: Camada[] }
+const { destaque } = Astro.props;
+
+const nomes: [string, string][] = [
+  ['Site ou loja', 'sites-e-portais'],
+  ['Sistema', 'sistemas-e-aplicativos'],
+  ['Integrações', 'integracoes'],
+  ['Dados', 'dados-e-metricas'],
+  ['Infraestrutura', 'infraestrutura-e-devops'],
+];
+
+// Projeção isométrica: cada camada é um quadrado de 200 x 200 visto de lado.
+const cx = 180, kx = 0.86, ky = 0.43, passo = 84, esp = 12;
+const p = (x: number, y: number, topo: number) =>
+  `${(cx + kx * x - kx * y).toFixed(1)},${(topo + ky * x + ky * y).toFixed(1)}`;
+const forma = (...pts: string[]) => `M${pts.join(' L')}z`;
+
+const degrade = [
+  ['#fff', '#c9cdd3', '#1f2227', '#2b2e34'],
+  ['#d3d6da', '#a9aeb6', '#1f2227', '#2b2e34'],
+  ['#a3a9b1', '#7d838c', '#1f2227', '#1f2227'],
+  ['#6e747e', '#4f555f', '#23262b', '#f4f5f6'],
+  ['#4c525c', '#363b43', '#1a1d21', '#f4f5f6'],
+];
+const claro = degrade[0], apagado = ['#434852', '#363b43', '#1a1d21', '#7d838c'];
+
+const arte = [
+  ['M12 12h176v176H12zM12 32h176M24 112h44v62H24zM78 112h40v62H78zM166 112h14v62h-14z', 'M18 20h4v4h-4zM28 20h4v4h-4zM38 20h4v4h-4zM24 46h84v10H24zM24 64h60v6H24zM24 80h34v14H24zM166 46h14v48h-14z'],
+  ['M14 14h172v172H14zM14 42h172M14 78h172M14 114h172M14 150h172M52 42v144', 'M24 24h70v8H24zM62 56h48v8H62zM62 92h34v8H62zM62 128h54v8H62zM62 164h40v8H62zM26 55h12v12H26zM26 91h12v12H26zM26 127h12v12H26z'],
+  ['M40 40 96 100M40 160 96 100M40 40v120M96 100h84', 'M24 24h32v32H24zM80 84h32v32H80zM24 144h32v32H24zM164 84h24v32h-24z'],
+  ['M16 184h104M16 16v168M164 184h22', 'M28 120h16v64H28zM52 90h16v94H52zM76 58h16v126H76zM100 28h16v156h-16zM168 60h14v124h-14z'],
+  ['M16 18h100v44H16zM16 78h100v44H16zM16 138h100v44H16zM166 18h20v164h-20z', 'M26 34h10v12H26zM44 34h10v12H44zM62 34h10v12H62zM26 94h10v12H26zM44 94h10v12H44zM62 94h10v12H62zM26 154h10v12H26zM44 154h10v12H44zM62 154h10v12H62z'],
+];
+
+const a = 130, b = 156; // largura da fita
+const camadas = [4, 3, 2, 1, 0].map((i) => {
+  const t = 4 + i * passo;
+  const [topo, lado, sombra, tinta] = !destaque ? degrade[i] : destaque.includes(i as Camada) ? claro : apagado;
+  return {
+    i, t, topo, lado, sombra, tinta,
+    dTopo: forma(p(0, 0, t), p(200, 0, t), p(200, 200, t), p(0, 200, t)),
+    dLado: forma(p(0, 200, t), p(200, 200, t), p(200, 200, t + esp), p(0, 200, t + esp)),
+    dSombra: forma(p(200, 200, t), p(200, 0, t), p(200, 0, t + esp), p(200, 200, t + esp)),
+    dFita: i === 4 ? forma(p(a, 0, t), p(b, 0, t), p(b, 150, t), p(a, 124, t))
+      : i === 0 ? forma(p(a, 110, t), p(b, 84, t), p(b, 200, t), p(a, 200, t))
+      : forma(p(a, 0, t), p(b, 0, t), p(b, 200, t), p(a, 200, t)),
+    // a fita desce pela frente a cada duas camadas; nas outras, passa por trás
+    dDobra: i % 2 === 0 && i < 4 ? forma(p(a, 200, t), p(b, 200, t), p(b, 200, t + passo), p(a, 200, t + passo)) : null,
+  };
+});
+const altura = (i: number) => `${(((4 + i * passo + 87) / 526) * 100).toFixed(1)}%`;
+---
+<div class="pilha">
+  <svg viewBox="0 0 360 526" aria-hidden="true">
+    {camadas.map((c) => (
+      <>
+      <g class={`camada c${c.i}`} style={`--i:${4 - c.i}`}>
+        <path fill={c.lado} d={c.dLado} />
+        <path fill={c.sombra} d={c.dSombra} />
+        <path class="topo" fill={c.topo} d={c.dTopo} />
+        <g transform={`matrix(${kx} ${ky} ${-kx} ${ky} ${cx} ${c.t})`}>
+          <path fill="none" stroke={c.tinta} stroke-width="1.6" d={arte[c.i][0]} />
+          <path fill={c.tinta} d={arte[c.i][1]} />
+        </g>
+        <path fill="#f00" d={c.dFita} />
+      </g>
+      {c.dDobra && <path class="dobra" style={`--i:${4 - c.i}`} fill="#c4001a" d={c.dDobra} />}
+      </>
+    ))}
+  </svg>
+  {destaque ? (
+    <ul aria-hidden="true">
+      {nomes.map(([nome], i) => destaque.includes(i as Camada) && <li style={`--t:${altura(i)}`}><span>{nome}</span></li>)}
+    </ul>
+  ) : (
+    <ul aria-label="Camadas de um software">
+      {nomes.map(([nome, slug], i) => <li style={`--t:${altura(i)}`}><a href={linkServico(slug)}>{nome}</a></li>)}
+    </ul>
+  )}
+</div>
+
+<style>
+  .pilha { --c: clamp(118px, 11vw, 170px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--c); width: 100%; max-width: 640px; }
+  svg { width: 100%; overflow: visible; }
+  li { position: absolute; right: 0; top: var(--t); width: var(--c); transform: translateY(-50%); }
+  a, span { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.2; text-decoration: none; }
+  a::before, span::before { content: ''; flex: none; width: 14px; height: 2px; background: var(--prata); }
+  a:hover, a:focus-visible { text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  .topo { stroke: transparent; stroke-width: 3; transition: stroke 0.2s; }
+  .pilha:has(li:nth-child(1) a:is(:hover, :focus-visible)) .c0 .topo,
+  .pilha:has(li:nth-child(2) a:is(:hover, :focus-visible)) .c1 .topo,
+  .pilha:has(li:nth-child(3) a:is(:hover, :focus-visible)) .c2 .topo,
+  .pilha:has(li:nth-child(4) a:is(:hover, :focus-visible)) .c3 .topo,
+  .pilha:has(li:nth-child(5) a:is(:hover, :focus-visible)) .c4 .topo { stroke: var(--vermelho); }
+  @media (max-width: 760px) {
+    .pilha { --c: 126px; max-width: 520px; }
+    a, span { gap: 6px; font-size: 14px; }
+    a::before, span::before { width: 10px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .camada { animation: pousa 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 90ms); }
+    .dobra { animation: surge 0.4s ease-out both; animation-delay: calc(500ms + var(--i) * 90ms); }
+    @keyframes pousa { from { opacity: 0; transform: translateY(-36px); } }
+    @keyframes surge { from { opacity: 0; } }
+  }
+</style>

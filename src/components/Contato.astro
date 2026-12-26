@@ -1,0 +1,84 @@
+---
+import IconeWhatsApp from './IconeWhatsApp.astro';
+import { ASSUNTO_TAUA, empresa, linkWhatsApp } from '../data/empresa';
+import { grupos } from '../data/servicos';
+
+interface Props { assunto?: string }
+const { assunto } = Astro.props;
+const inicial = linkWhatsApp(assunto ? `Olá! Quero conversar sobre: ${assunto}.` : undefined);
+---
+<section class="vermelho sec" id="contato">
+  <div class="w">
+    <div>
+      <h2>Conte o que você precisa</h2>
+      <p class="lead">Escreva do seu jeito. A gente responde com perguntas e com os próximos passos.</p>
+      <ul>
+        <li><a href={inicial} target="_blank" rel="noopener" aria-label={`WhatsApp ${empresa.telefone}`}>{empresa.telefone}</a></li>
+        <li><a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
+      </ul>
+    </div>
+    <form id="form-contato" data-whatsapp={empresa.whatsapp} data-email={empresa.email}>
+      <label for="assunto">Assunto
+        <select id="assunto">
+          <option value="">Ainda não sei</option>
+          {grupos.map((g) => (
+            <optgroup label={g.nome}>{g.servicos.map((s) => <option selected={s.nome === assunto}>{s.nome}</option>)}</optgroup>
+          ))}
+          <option>{ASSUNTO_TAUA}</option>
+        </select>
+      </label>
+      <label for="nome">Seu nome<input id="nome" autocomplete="name" /></label>
+      <label for="mensagem">O que está acontecendo?<textarea id="mensagem" placeholder="Ex.: cada pedido da loja é conferido à mão."></textarea></label>
+      <a class="bt" id="por-whatsapp" href={inicial} target="_blank" rel="noopener"><IconeWhatsApp />Continuar no WhatsApp</a>
+      <a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>Mandar por e-mail</a>
+      <small>A mensagem abre pronta no seu aplicativo. Nada fica guardado neste site.</small>
+    </form>
+  </div>
+</section>
+
+<style>
+  .vermelho { background: var(--carmim); color: #fff; }
+  .lead { color: #fff; }
+  .w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 72px; align-items: start; }
+  ul { margin-top: 32px; }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: clamp(18px, 1.7vw, 23px); text-underline-offset: 6px; overflow-wrap: anywhere; }
+  form { display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); background: var(--branco); color: var(--grafite); }
+  form :focus-visible { outline-color: var(--carmim); }
+  label { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+  input, select, textarea {
+    width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--campo); border-radius: 0;
+    background: var(--gelo); color: var(--grafite); font-family: inherit; font-size: 17px; line-height: 1.4;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  ::placeholder { color: var(--chumbo); opacity: 1; }
+  small { color: var(--chumbo); font-size: 15px; line-height: 1.5; }
+  @media (max-width: 1000px) { .w { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script>
+  const form = document.getElementById('form-contato') as HTMLFormElement;
+  const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const { whatsapp, email } = form.dataset;
+
+  function montar() {
+    const assunto = campo('assunto').value;
+    const nome = campo('nome').value.trim();
+    const texto = campo('mensagem').value.trim();
+    const mensagem = [
+      `Olá!${nome ? ` Sou ${nome}.` : ''} Quero conversar sobre${assunto ? `: ${assunto}.` : ' um projeto.'}`,
+      texto,
+    ].filter(Boolean).join('\n\n');
+    (document.getElementById('por-whatsapp') as HTMLAnchorElement).href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
+    (document.getElementById('por-email') as HTMLAnchorElement).href =
+      `mailto:${email}?subject=${encodeURIComponent(assunto || 'Novo projeto')}&body=${encodeURIComponent(mensagem)}`;
+  }
+
+  form.addEventListener('input', montar);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  // botões da página que já escolhem o assunto
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLElement>('[data-assunto]');
+    if (link) { campo('assunto').value = link.dataset.assunto!; montar(); }
+  });
+  addEventListener('pageshow', montar);
+</script>

@@ -1,0 +1,37 @@
+---
+import Logo from './Logo.astro';
+import { empresa, linkWhatsApp } from '../data/empresa';
+import { grupos, linkServico } from '../data/servicos';
+---
+<footer>
+  <div class="w">
+    <div class="grade">
+      <div class="marca">
+        <Logo />
+        <p>Seu site, sua loja e seus sistemas funcionando juntos.</p>
+      </div>
+      {grupos.map((g) => (
+        <nav aria-label={`Serviços: ${g.nome}`}>
+          <h2>{g.nome}</h2>
+          {g.servicos.map((s) => <a class="traco" href={linkServico(s.slug)}>{s.nome}</a>)}
+        </nav>
+      ))}
+      <div>
+        <h2>Contato</h2>
+        <a class="traco" href={linkWhatsApp()} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="traco" href={`mailto:${empresa.email}`}>E-mail</a>
+      </div>
+    </div>
+    <p class="pe"><span>{empresa.razaoSocial}</span><span>CNPJ {empresa.cnpj}</span></p>
+  </div>
+</footer>
+
+<style>
+  footer { padding-block: 56px; }
+  .grade { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 32px; }
+  .marca p { max-width: 26ch; margin-top: 12px; }
+  h2 { margin-bottom: 8px; font-size: 17px; letter-spacing: 0; }
+  nav a, .grade > div > .traco { display: block; padding: 9px 0; font-size: 16px; line-height: 1.4; }
+  .pe { display: flex; flex-wrap: wrap; gap: 8px 32px; max-width: none; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--linha); color: var(--chumbo); font-size: 15px; }
+  @media (max-width: 1100px) { .grade { grid-template-columns: repeat(2, 1fr); } .marca { grid-column: 1 / -1; } }
+</style>

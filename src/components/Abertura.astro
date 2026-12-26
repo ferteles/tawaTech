@@ -1,0 +1,25 @@
+---
+import Camadas from './Camadas.astro';
+import type { Camada } from '../data/servicos';
+
+interface Props { destaque?: Camada[] }
+const { destaque } = Astro.props;
+---
+<section class="abertura">
+  <div class="texto"><slot /></div>
+  <div class="painel escuro"><Camadas destaque={destaque} /></div>
+</section>
+
+<style>
+  .abertura { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: min(780px, calc(100dvh - 73px)); }
+  .texto {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    padding-block: clamp(40px, 6vw, 88px);
+    padding-inline: max(var(--margem), calc((100vw - var(--largura)) / 2 + var(--margem))) clamp(24px, 4vw, 64px);
+  }
+  .painel { display: grid; place-items: center; padding: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 48px); }
+  @media (max-width: 760px) {
+    .abertura { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .texto { padding: 40px var(--margem); }
+  }
+</style>

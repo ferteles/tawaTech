@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Contato from '../../components/Contato.astro';
+import { grupos, linkServico } from '../../data/servicos';
+---
+<Base
+  titulo="Serviços | TauáTech"
+  descricao="Os nove serviços da TauáTech: sites, lojas virtuais, sistemas e aplicativos, integrações, automação e IA, dados, manutenção, infraestrutura e recuperação."
+>
+  <section class="topo w">
+    <h1>Serviços</h1>
+    <p class="lead">Criar o que o seu cliente usa, conectar os sistemas por trás e cuidar para tudo continuar no ar.</p>
+  </section>
+  {grupos.map((g) => (
+    <section class="grupo w">
+      <div><h2>{g.nome}</h2><p>{g.resumo}</p></div>
+      <ul>
+        {g.servicos.map((s) => (
+          <li><h3><a class="traco" href={linkServico(s.slug)}>{s.nome}</a></h3><p>{s.descricao}</p></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <div class="fim"></div>
+  <Contato />
+</Base>
+
+<style>
+  .topo { padding-block: clamp(48px, 7vw, 104px) clamp(32px, 4vw, 56px); }
+  .grupo > div, .grupo > ul { border-top: 2px solid var(--grafite); padding-top: 28px; }
+  .grupo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0; padding-bottom: 48px; }
+  .grupo > div p { margin-top: 8px; color: var(--chumbo); }
+  li + li { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--linha); }
+  h3 a { display: inline-block; padding: 6px 0; }
+  li p { margin-top: 4px; color: var(--chumbo); }
+  .fim { height: clamp(16px, 4vw, 64px); }
+  @media (max-width: 1000px) { .grupo { grid-template-columns: minmax(0, 1fr); } .grupo > ul { border: 0; } }
+</style>

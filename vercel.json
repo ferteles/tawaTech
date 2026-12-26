@@ -1,3 +1,6 @@
 {
-    "outputDirectory": "dist"
+  "framework": "astro",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false
 }

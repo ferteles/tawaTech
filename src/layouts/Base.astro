@@ -1,0 +1,64 @@
+---
+import '@fontsource/anonymous-pro/latin-400.css';
+import '@fontsource/anonymous-pro/latin-700.css';
+import fonte400 from '@fontsource/anonymous-pro/files/anonymous-pro-latin-400-normal.woff2?url';
+import fonte700 from '@fontsource/anonymous-pro/files/anonymous-pro-latin-700-normal.woff2?url';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { empresa } from '../data/empresa';
+import { caminhoLimpo } from '../data/rotas';
+
+interface Props { titulo: string; descricao: string; dados?: object[]; semIndice?: boolean }
+const { titulo, descricao, dados = [], semIndice = false } = Astro.props;
+
+const caminho = caminhoLimpo(Astro.url.pathname);
+const url = new URL(caminho, Astro.site).href;
+const imagem = new URL('/og-image.png', Astro.site).href;
+const organizacao = {
+  '@type': 'Organization',
+  '@id': 'https://tauatech.com/#empresa',
+  name: empresa.nome,
+  legalName: empresa.razaoSocial,
+  taxID: empresa.cnpj,
+  url: 'https://tauatech.com',
+  logo: 'https://tauatech.com/logo.svg',
+  email: empresa.email,
+  telephone: empresa.telefone,
+  areaServed: 'BR',
+};
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organizacao, ...dados] }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <meta name="theme-color" content="#f4f5f6" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="preload" href={fonte400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonte700} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={empresa.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TauáTech: seu site, sua loja e seus sistemas funcionando juntos." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo"><slot /></main>
+    <Rodape />
+  </body>
+</html>

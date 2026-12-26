@@ -1,0 +1,52 @@
+---
+import { grupos, linkServico } from '../data/servicos';
+---
+<section class="sec w" id="servicos">
+  <h2>O que a gente faz</h2>
+  <p class="lead">Nove serviços, da primeira página ao servidor. Comece pelo problema que parece com o seu.</p>
+  {grupos.map((g, gi) => (
+    <div class="grupo">
+      <div class="nome"><h3>{g.nome}</h3><p>{g.resumo}</p></div>
+      <div>
+        {g.servicos.map((s, i) => (
+          <details name="servico" open={gi === 0 && i === 0}>
+            <summary><span class="titulo">{s.nome}</span><span class="problema">{s.problema}</span><i aria-hidden="true"></i></summary>
+            <div class="dentro">
+              <p>{s.descricao}</p>
+              <div>
+                <h4>O que você recebe</h4>
+                <ul class="itens">{s.recebe.map((r) => <li>{r}</li>)}</ul>
+              </div>
+              <a class="link" href={linkServico(s.slug)}>Saiba mais sobre {s.emFrase}</a>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .grupo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px 48px; margin-top: 56px; padding-top: 28px; border-top: 2px solid var(--grafite); }
+  .nome h3 { font-size: clamp(30px, 3vw, 40px); }
+  .nome p { margin-top: 8px; color: var(--chumbo); }
+  details { border-bottom: 1px solid var(--linha); }
+  summary, .dentro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px; column-gap: 24px; }
+  summary { row-gap: 4px; align-items: center; padding: 20px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details:first-child summary { padding-top: 6px; }
+  .titulo { font-weight: 700; font-size: 21px; line-height: 1.25; }
+  .problema { color: var(--chumbo); font-size: 16px; line-height: 1.45; }
+  summary:hover .titulo { text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  i { --t: linear-gradient(currentColor, currentColor) center; width: 18px; height: 18px; background: var(--t) / 18px 2px no-repeat, var(--t) / 2px 18px no-repeat; }
+  [open] i { background: var(--t) / 18px 2px no-repeat; }
+  .dentro { row-gap: 20px; padding: 4px 0 32px; }
+  .link { grid-column: 1 / 3; justify-self: start; }
+  @media (max-width: 1000px) { .grupo { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) {
+    summary { grid-template-columns: minmax(0, 1fr) 24px; }
+    .problema { grid-area: 2 / 1; }
+    .dentro { grid-template-columns: minmax(0, 1fr); }
+    .link { grid-column: auto; }
+  }
+</style>
