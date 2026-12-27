@@ -1,72 +1,98 @@
 # Deploy do tauatech.com na VPS
 
-O site é uma stack própria no Portainer, separada do app Tauá. O Portainer clona este repositório, gera as páginas e sobe um container pequeno, atrás do `caddy-proxy` que já atende a VPS.
+O site sobe pelo painel da VPS (Taua Ops, em `ops.tauatech.com`), como um projeto próprio, separado do app Tauá. O painel clona este repositório, usa o `Dockerfile` daqui, cria o `docker-compose.yml` e o `.env` na VPS e acrescenta o domínio ao `caddy-proxy`.
 
 ```
-Internet ─▶ Cloudflare ─HTTPS─▶ caddy-proxy (rede proxy-net) ─▶ tauatech_site:80
+Internet ─▶ Cloudflare ─▶ caddy-proxy (HTTPS) ─▶ tauatech-site_app:80
 ```
 
-Siga na ordem. O site continua na Vercel até o passo 4, então dá para parar antes dele sem tirar nada do ar.
+Não crie um `docker-compose.yml` neste repositório: ele entraria em conflito com o que o painel gera.
 
-## 1. Criar a stack
+Siga na ordem. O site continua na Vercel até o passo 3, então dá para parar antes dele sem tirar nada do ar.
 
-No Portainer, em **Stacks → Add stack → Repository**:
+## 1. Liberar o domínio no Caddyfile
+
+O `Caddyfile` da VPS tinha um bloco antigo, de um WordPress:
+
+```
+tauatech.com, www.tauatech.com {
+    reverse_proxy host.docker.internal:8113
+}
+```
+
+Enquanto ele existir, o painel recusa a criação com o aviso "O domínio já está em uso no Caddyfile". O painel não edita esse arquivo, então use o terminal da VPS:
+
+```bash
+cp /home/admin/proxy/Caddyfile /home/admin/proxy/Caddyfile.antes-do-site
+```
+
+```bash
+nano /home/admin/proxy/Caddyfile
+```
+
+Apague só esse bloco e salve. Não use `sed -i`: ele troca o arquivo por outro, e o Caddy continua lendo o antigo. Depois, confira e recarregue:
+
+```bash
+docker exec caddy-proxy caddy validate --config /etc/caddy/Caddyfile
+```
+
+```bash
+docker exec caddy-proxy caddy reload --config /etc/caddy/Caddyfile
+```
+
+Não apague o WordPress antigo nesta etapa. Veja antes se ele tem algo a guardar.
+
+## 2. Criar o site no painel
+
+Em **Sites & Projetos → Novo Site (WP / Node)**, escolha **Node.js / Next / React** e **Clonar Repositório Git**:
 
 | Campo | Valor |
 |---|---|
-| Name | `tauatech-site` |
-| Repository URL | `https://github.com/ferteles/tawaTech` |
-| Repository reference | `refs/heads/main` |
-| Compose path | `docker-compose.yml` |
+| Domínio Principal | `tauatech.com` |
+| Slug / Nome da Stack | `tauatech-site` |
+| Incluir subdomínio www. | marcado |
+| Domínio atrás da Cloudflare | marcado |
+| URL do Repositório Git | `https://github.com/ferteles/tawaTech.git` |
+| Branch | `main` |
+| Token GitHub | vazio (o repositório é público) |
+| **Porta Interna** | **`80`** (o painel sugere outra) |
+| Banco de Dados e Redis | nenhum |
+| RAM Limite App | `256m` |
 
-O repositório é público, então não precisa de token nem de variáveis. Clique em **Deploy the stack** e espere o container `tauatech_site` ficar **healthy**.
-
-## 2. Testar antes de mudar o domínio
-
-Na VPS:
+Espere terminar com "Site publicado com sucesso". Confira na VPS, antes de mudar o domínio:
 
 ```bash
-docker run --rm --network proxy-net curlimages/curl -sI http://tauatech_site/servicos
+docker exec tauatech-site_app wget -S -q --spider http://127.0.0.1/servicos
 ```
 
 Tem que responder `200 OK`.
 
-## 3. Avisar o caddy-proxy
-
-No `Caddyfile` do `caddy-proxy` global, acrescente:
-
-```
-tauatech.com {
-	reverse_proxy tauatech_site:80
-}
-
-www.tauatech.com {
-	redir https://tauatech.com{uri} permanent
-}
-```
-
-Recarregue o Caddy. Enquanto o domínio ainda aponta para a Vercel, ele pode registrar falhas ao pedir o certificado. É esperado, e ele tenta de novo depois do passo 4.
-
-## 4. Mudar o DNS na Cloudflare
+## 3. Mudar o DNS na Cloudflare
 
 **Antes, anote os valores atuais** de `tauatech.com` e `www`. São eles que trazem o site de volta para a Vercel, se precisar.
 
 1. `tauatech.com`: troque o registro **A** pelo IP da VPS, com a nuvem **cinza** (DNS only).
 2. `www`: mantenha o **CNAME** para `tauatech.com`, também cinza.
 3. Se houver registro **AAAA** para `tauatech.com`, apague, a não ser que seja o IPv6 da VPS.
-4. Não mexa em `app`, `mail` nem nos registros **MX** e **TXT**.
+4. Não mexa em `app`, `ops`, `mail`, `capi`, nos outros subdomínios nem nos registros **MX** e **TXT**.
 
-Espere `https://tauatech.com` e `https://www.tauatech.com` abrirem com cadeado. Só então ligue a nuvem laranja nos dois, se quiser a proteção da Cloudflare, como no `app`. Em SSL/TLS, o modo precisa ser **Full (strict)**.
+O certificado sai quando o DNS já aponta para a VPS. Isso pode levar alguns minutos, e até lá o navegador mostra erro de segurança. Se demorar, recarregue o Caddy com `--force`:
 
-## 5. Conferir
+```bash
+docker exec caddy-proxy caddy reload --force --config /etc/caddy/Caddyfile
+```
+
+Quando `https://tauatech.com` e `https://www.tauatech.com` abrirem com cadeado, ligue a nuvem laranja nos dois, se quiser a proteção da Cloudflare, como no `app`.
+
+## 4. Conferir
 
 ```bash
 curl -sI https://tauatech.com/servicos
 ```
 
-A resposta não pode mais ter `x-vercel-id`. Confira também `/en`, `/es`, uma página que não existe e o endereço com `www`.
+A resposta não pode mais ter `x-vercel-id`. Confira também `/en`, `/es`, uma página que não existe e o endereço com `www`, que deve levar ao principal.
 
-## 6. Desligar a Vercel
+## 5. Desligar a Vercel
 
 Deixe a Vercel como está por alguns dias. Para voltar atrás, basta devolver os valores antigos do DNS.
 
@@ -74,4 +100,4 @@ Quando estiver tudo certo, em **Settings → Git** do projeto na Vercel, desligu
 
 ## Atualizar o site
 
-Enquanto a Vercel publicava sozinha a cada envio para a `main`, na VPS é preciso atualizar a stack: abra `tauatech-site` no Portainer e use **Pull and redeploy**. Para automatizar, ligue **GitOps updates** na stack, com consulta periódica ao repositório.
+Na VPS, um envio para a `main` não publica sozinho. Abra o projeto no painel e use **Baixar do Git e publicar**.

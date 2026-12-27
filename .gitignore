@@ -3,3 +3,8 @@ dist
 .astro
 .vercel
 .DS_Store
+# criados pelo painel da VPS na pasta do site
+.env
+.env.bak
+docker-compose.yml
+docker-compose.yml.bak

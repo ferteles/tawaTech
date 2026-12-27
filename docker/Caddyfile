@@ -1,4 +1,5 @@
-# Só entrega os arquivos do site. O HTTPS fica com o caddy-proxy da VPS.
+# Só entrega os arquivos do site. O HTTPS e o Strict-Transport-Security ficam com o caddy-proxy,
+# configurado pelo painel da VPS.
 {
 	admin off
 	auto_https off
@@ -9,7 +10,6 @@
 	encode zstd gzip
 
 	header {
-		Strict-Transport-Security "max-age=63072000"
 		X-Content-Type-Options nosniff
 		X-Frame-Options SAMEORIGIN
 		Referrer-Policy strict-origin-when-cross-origin
@@ -22,6 +22,10 @@
 	@outros not path /_astro/*
 	header @fixos Cache-Control "public, max-age=31536000, immutable"
 	header @outros Cache-Control "public, max-age=0, must-revalidate"
+
+	# o painel manda o www para cá junto com o domínio principal
+	@www host www.tauatech.com
+	redir @www https://tauatech.com{uri} permanent
 
 	# um endereço só por página: /servicos, sem .html e sem barra no fim
 	redir /index.html /{http.request.uri.prefixed_query} permanent
