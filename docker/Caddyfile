@@ -27,6 +27,9 @@
 	@www host www.tauatech.com
 	redir @www https://tauatech.com{uri} permanent
 
+	# endereço do mapa no site antigo
+	redir /sitemap.xml /sitemap-index.xml permanent
+
 	# um endereço só por página: /servicos, sem .html e sem barra no fim
 	redir /index.html /{http.request.uri.prefixed_query} permanent
 	@html path_regexp html ^(/[^/\\].*)\.html$

@@ -22,7 +22,7 @@ export const pt = {
 
   home: {
     seo: {
-      titulo: 'Crie seu site grátis | TauáTech',
+      titulo: 'Criar site grátis com IA | TauáTech',
       descricao: 'Escolha entre 106 templates, mude tudo conversando com a IA e baixe seu site grátis. Domínio, publicação e serviços sob medida, só se você quiser.',
     },
     titulo: 'Crie seu site grátis.',
@@ -73,7 +73,7 @@ export const pt = {
     saibaMais: 'Saiba mais sobre',
     pagina: {
       seo: {
-        titulo: 'Serviços | TauáTech',
+        titulo: 'Desenvolvimento de sites, lojas e sistemas | TauáTech',
         descricao: 'Os nove serviços da TauáTech: sites, lojas virtuais, sistemas e aplicativos, integrações, automação e IA, dados, manutenção, infraestrutura e recuperação.',
       },
       titulo: 'Serviços',

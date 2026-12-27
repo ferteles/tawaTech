@@ -23,7 +23,7 @@ export const es: Textos = {
 
   home: {
     seo: {
-      titulo: 'Crea tu sitio web gratis | TauáTech',
+      titulo: 'Crear sitio web gratis con IA | TauáTech',
       descricao: 'Elige entre 106 plantillas, cambia todo conversando con la IA y descarga tu sitio gratis. Dominio, publicación y servicios a medida, solo si quieres.',
     },
     titulo: 'Crea tu sitio web gratis.',
@@ -74,7 +74,7 @@ export const es: Textos = {
     saibaMais: 'Más información sobre',
     pagina: {
       seo: {
-        titulo: 'Servicios | TauáTech',
+        titulo: 'Desarrollo de sitios, tiendas y sistemas | TauáTech',
         descricao: 'Los nueve servicios de TauáTech: sitios, tiendas en línea, sistemas y aplicaciones, integraciones, automatización e IA, datos, mantenimiento y más.',
       },
       titulo: 'Servicios',

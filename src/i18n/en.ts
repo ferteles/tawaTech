@@ -23,7 +23,7 @@ export const en: Textos = {
 
   home: {
     seo: {
-      titulo: 'Create your website for free | TauáTech',
+      titulo: 'Create a free website with AI | TauáTech',
       descricao: 'Pick one of 106 templates, change anything by chatting with AI and download your website for free. Domain, hosting and custom work only if you want them.',
     },
     titulo: 'Create your website for free.',
@@ -74,7 +74,7 @@ export const en: Textos = {
     saibaMais: 'Learn more about',
     pagina: {
       seo: {
-        titulo: 'Services | TauáTech',
+        titulo: 'Website, store and system development | TauáTech',
         descricao: 'TauáTech’s nine services: websites, online stores, systems and apps, integrations, automation and AI, data, maintenance, infrastructure and recovery.',
       },
       titulo: 'Services',

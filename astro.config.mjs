@@ -5,5 +5,6 @@ export default defineConfig({
   site: 'https://tauatech.com',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
-  integrations: [sitemap()],
+  // A data vem do dia da montagem. Na VPS o Docker só monta de novo quando algum arquivo muda.
+  integrations: [sitemap({ lastmod: new Date() })],
 });
