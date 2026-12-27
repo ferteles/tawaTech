@@ -11,6 +11,8 @@ npm run preview  # abre o que foi gerado
 
 Precisa do Node 22.22 ou mais novo.
 
+Para publicar na VPS, siga [docs/deploy-vps.md](docs/deploy-vps.md).
+
 ## Onde mudar o quê
 
 | O quê | Arquivo |

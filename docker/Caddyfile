@@ -1,0 +1,41 @@
+# Só entrega os arquivos do site. O HTTPS fica com o caddy-proxy da VPS.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=63072000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# arquivos com o hash no nome nunca mudam; o resto é conferido a cada visita
+	@fixos path /_astro/*
+	@outros not path /_astro/*
+	header @fixos Cache-Control "public, max-age=31536000, immutable"
+	header @outros Cache-Control "public, max-age=0, must-revalidate"
+
+	# um endereço só por página: /servicos, sem .html e sem barra no fim
+	redir /index.html /{http.request.uri.prefixed_query} permanent
+	@html path_regexp html ^(/[^/\\].*)\.html$
+	redir @html {re.html.1}{http.request.uri.prefixed_query} permanent
+	@barra path_regexp barra ^(/[^/\\].*)/$
+	redir @barra {re.barra.1}{http.request.uri.prefixed_query} permanent
+
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		header Cache-Control "no-store"
+		rewrite * /404.html
+		file_server
+	}
+}
