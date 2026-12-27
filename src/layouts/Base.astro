@@ -7,14 +7,17 @@ import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import { empresa } from '../data/empresa';
-import { caminhoLimpo } from '../data/rotas';
+import { caminhoLimpo, endereco, idiomas, usar, type Idioma, type Pagina } from '../i18n';
 
-interface Props { titulo: string; descricao: string; dados?: object[]; semIndice?: boolean }
-const { titulo, descricao, dados = [], semIndice = false } = Astro.props;
+/** Sem `pagina` (erro 404), a página fica fora do Google e o seletor de idioma leva à home. */
+interface Props { titulo: string; descricao: string; pagina?: Pagina; dados?: object[] }
+const { titulo, descricao, pagina, dados = [] } = Astro.props;
+const { idioma, t } = usar(Astro.url);
+const versoes = (Object.keys(idiomas) as Idioma[]).map((i) => ({ html: idiomas[i].html, og: idiomas[i].og, url: new URL(endereco(i, pagina ?? { tipo: 'home' }), Astro.site).href }));
 
 const caminho = caminhoLimpo(Astro.url.pathname);
 const url = new URL(caminho, Astro.site).href;
-const imagem = new URL('/og-image.png', Astro.site).href;
+const imagem = new URL(idioma === 'pt' ? '/og-image.png' : `/og-image-${idioma}.png`, Astro.site).href;
 const organizacao = {
   '@type': 'Organization',
   '@id': 'https://tauatech.com/#empresa',
@@ -30,34 +33,37 @@ const organizacao = {
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [organizacao, ...dados] }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.html}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {pagina ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
+    {pagina && versoes.map((v) => <link rel="alternate" hreflang={v.html} href={v.url} />)}
+    {pagina && <link rel="alternate" hreflang="x-default" href={versoes[0].url} />}
     <meta name="theme-color" content="#f4f5f6" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preload" href={fonte400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fonte700} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={empresa.nome} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={t.og} />
+    {versoes.filter((v) => v.og !== t.og).map((v) => <meta property="og:locale:alternate" content={v.og} />)}
     <meta property="og:url" content={url} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descricao} />
     <meta property="og:image" content={imagem} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="TauáTech: crie seu site grátis." />
+    <meta property="og:image:alt" content={`TauáTech: ${t.home.titulo}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script is:inline type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <Cabecalho />
+    <a class="pular" href="#conteudo">{t.menu.pular}</a>
+    <Cabecalho pagina={pagina} />
     <main id="conteudo"><slot /></main>
     <Rodape />
   </body>

@@ -1,20 +1,23 @@
 ---
-import { criador, extras } from '../data/criador';
+import { NOVO_SITE } from '../data/empresa';
+import { usar } from '../i18n';
+const g = usar(Astro.url).t.gratis;
+const { criar } = usar(Astro.url).t;
 ---
 <section class="sec w" id="gratis">
-  <h2>Grátis até o download. O resto, só se você quiser.</h2>
+  <h2>{g.titulo}</h2>
   <div class="grade">
     <div class="gratis vermelho">
-      <h3>Site grátis</h3>
-      <p class="preco">R$ 0</p>
-      <ul>{criador.gratis.map((g) => <li>{g}</li>)}</ul>
-      <a class="bt" href={criador.novoSite}>Criar site grátis</a>
+      <h3>{g.nome}</h3>
+      <p class="preco">{g.preco}</p>
+      <ul>{g.itens.map((item) => <li>{item}</li>)}</ul>
+      <a class="bt" href={NOVO_SITE}>{criar}</a>
     </div>
     <div class="extras">
-      <h3>Extras pagos</h3>
-      <p>Seu site já está pronto e você quer ir além. Contrate um ou todos, e saiba o valor antes.</p>
+      <h3>{g.extrasNome}</h3>
+      <p>{g.extrasLead}</p>
       <ul>
-        {extras.map((e) => (
+        {g.extras.map((e) => (
           <li>
             <div><h4>{e.nome}</h4><p>{e.texto}</p></div>
             <a class="bt bt--vazado" href="#contato" data-assunto={e.assunto}>{e.botao}</a>

@@ -1,10 +1,11 @@
 ---
-import { grupos, linkServico } from '../data/servicos';
+import { usar } from '../i18n';
+const { t, servico } = usar(Astro.url);
 ---
 <section class="sec w" id="servicos">
-  <h2>Serviços sob medida</h2>
-  <p class="lead">Nove serviços, da loja ao servidor. Comece pelo problema que parece com o seu.</p>
-  {grupos.map((g, gi) => (
+  <h2>{t.servicos.titulo}</h2>
+  <p class="lead">{t.servicos.lead}</p>
+  {t.grupos.map((g, gi) => (
     <div class="grupo">
       <div class="nome"><h3>{g.nome}</h3><p>{g.resumo}</p></div>
       <div>
@@ -14,10 +15,10 @@ import { grupos, linkServico } from '../data/servicos';
             <div class="dentro">
               <p>{s.descricao}</p>
               <div>
-                <h4>O que você recebe</h4>
+                <h4>{t.servicos.recebe}</h4>
                 <ul class="itens">{s.recebe.map((r) => <li>{r}</li>)}</ul>
               </div>
-              <a class="link" href={linkServico(s.slug)}>Saiba mais sobre {s.emFrase}</a>
+              <a class="link" href={servico(s.id)}>{t.servicos.saibaMais} {s.emFrase}</a>
             </div>
           </details>
         ))}

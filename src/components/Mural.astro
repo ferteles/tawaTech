@@ -1,30 +1,33 @@
 ---
 /** Duas colunas de templates desencontradas, cortadas pelas bordas do painel. */
 import { Image } from 'astro:assets';
-import { criador } from '../data/criador';
-import bakery from '../assets/taua/bakery.webp';
-import lawFirm from '../assets/taua/law-firm.webp';
-import veterinary from '../assets/taua/veterinary.webp';
-import coffee from '../assets/taua/coffee-roaster.webp';
-import pizzeria from '../assets/taua/pizzeria.webp';
-import restaurant from '../assets/taua/restaurant.webp';
-import florist from '../assets/taua/florist.webp';
-import architecture from '../assets/taua/architecture.webp';
 
-const colunas = [[florist, bakery, lawFirm, restaurant], [coffee, pizzeria, veterinary, architecture]];
+import type { ImageMetadata } from 'astro';
+import { usar } from '../i18n';
+
+const { idioma, t } = usar(Astro.url);
+const imagens = import.meta.glob<ImageMetadata>('../assets/taua/*.webp', { eager: true, import: 'default' });
+const colunas = [['florist', 'bakery', 'law-firm', 'restaurant'], ['coffee-roaster', 'pizzeria', 'veterinary', 'architecture']]
+  .map((c) => c.map((nome) => imagens[`../assets/taua/${nome}.${idioma}.webp`]));
 ---
-<div class="mural" role="img" aria-label={`Oito dos ${criador.templates} templates: floricultura, padaria, advocacia, restaurante, torrefação de café, pizzaria, veterinária e arquitetura.`}>
+<div class="mural" role="img" aria-label={t.home.mural}>
   {colunas.map((c) => (
-    <div>{c.map((img) => <Image src={img} alt="" loading="eager" widths={[240, 480, 720]} sizes="(max-width: 760px) 50vw, 26vw" />)}</div>
+    <div>{c.map((img) => <Image src={img} alt="" loading="eager" widths={[240, 480, 720]} sizes="(max-width: 760px) 50vw, (max-width: 1320px) 48vw, 26vw" />)}</div>
   ))}
 </div>
 
 <style>
   .mural { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-inline: 14px; }
-  .mural div { display: grid; gap: 14px; align-content: center; }
-  .mural div:first-child { transform: translateY(-9%); }
-  .mural div:last-child { transform: translateY(5%); }
-  img { width: 100%; height: auto; }
+  /* as colunas passam da altura do painel em qualquer largura; a foto corta embaixo se precisar */
+  .mural div { display: grid; grid-auto-rows: 1fr; gap: 14px; min-height: 118%; }
+  .mural div:first-child { transform: translateY(-12%); }
+  .mural div:last-child { transform: translateY(-1%); }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  /* painel estreito e alto: uma coluna só, para não cortar os lados das telas */
+  @media (min-width: 761px) and (max-width: 1320px) {
+    .mural { grid-template-columns: minmax(0, 1fr); }
+    .mural div:last-child { display: none; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .mural div { animation: sobe 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .mural div:last-child { animation-name: desce; }

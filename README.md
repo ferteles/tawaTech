@@ -15,12 +15,13 @@ Precisa do Node 22.22 ou mais novo.
 
 | O quê | Arquivo |
 |---|---|
-| Textos dos serviços (home, páginas e formulário) | `src/data/servicos.ts` |
-| Site grátis, extras pagos e endereço do app | `src/data/criador.ts` |
-| WhatsApp, e-mail, razão social e CNPJ | `src/data/empresa.ts` |
-| Seções da home | `src/pages/index.astro` e `src/components/` |
-| Página de cada serviço | `src/pages/servicos/[slug].astro` |
+| Textos em português, inglês e espanhol | `src/i18n/pt.ts`, `en.ts` e `es.ts` |
+| WhatsApp, e-mail, razão social, CNPJ e endereço do app | `src/data/empresa.ts` |
+| Seções da home | `src/paginas/Home.astro` e `src/components/` |
+| Página de cada serviço | `src/paginas/Servico.astro` |
 | Cores, fonte e espaços | `src/styles/global.css` |
+
+O português fica na raiz; os outros idiomas, em `/en` e `/es`. Para mudar um texto, mude nos três arquivos. O `id` de cada serviço é o mesmo em todos; o `slug`, que forma o endereço, é traduzido.
 
 As cores seguem o manual da marca v1.1. Nos botões usamos o Carmim (`#C4001A`), porque o texto branco sobre o Vermelho Tauá (`#FF0000`) fica abaixo do contraste mínimo.
 

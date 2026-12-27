@@ -3,18 +3,15 @@
  * O desenho da TauáTech: cinco camadas de um software, ligadas por uma fita com as dobras da logo.
  * Sem `destaque`, é a versão da home, com links. Com `destaque`, só as camadas do serviço ficam claras.
  */
-import { linkServico, type Camada } from '../data/servicos';
+import type { Camada } from '../data/camadas';
+import { usar } from '../i18n';
 
 interface Props { destaque?: Camada[] }
 const { destaque } = Astro.props;
 
-const nomes: [string, string][] = [
-  ['Site ou loja', 'sites-e-portais'],
-  ['Sistema', 'sistemas-e-aplicativos'],
-  ['Integrações', 'integracoes'],
-  ['Dados', 'dados-e-metricas'],
-  ['Infraestrutura', 'infraestrutura-e-devops'],
-];
+const { t, servico } = usar(Astro.url);
+const ids = ['sites-e-portais', 'sistemas-e-aplicativos', 'integracoes', 'dados-e-metricas', 'infraestrutura-e-devops'];
+const nomes = t.alem.camadas.map((nome, i) => [nome, ids[i]]);
 
 // Projeção isométrica: cada camada é um quadrado de 200 x 200 visto de lado.
 const cx = 180, kx = 0.86, ky = 0.43, passo = 84, esp = 12;
@@ -80,8 +77,8 @@ const altura = (i: number) => `${(((4 + i * passo + 87) / 526) * 100).toFixed(1)
       {nomes.map(([nome], i) => destaque.includes(i as Camada) && <li style={`--t:${altura(i)}`}><span>{nome}</span></li>)}
     </ul>
   ) : (
-    <ul aria-label="Camadas de um software">
-      {nomes.map(([nome, slug], i) => <li style={`--t:${altura(i)}`}><a href={linkServico(slug)}>{nome}</a></li>)}
+    <ul aria-label={t.alem.camadasRotulo}>
+      {nomes.map(([nome, id], i) => <li style={`--t:${altura(i)}`}><a href={servico(id)}>{nome}</a></li>)}
     </ul>
   )}
 </div>

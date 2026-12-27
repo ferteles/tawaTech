@@ -9,19 +9,17 @@ import Servicos from '../components/Servicos.astro';
 import Processo from '../components/Processo.astro';
 import Sobre from '../components/Sobre.astro';
 import Contato from '../components/Contato.astro';
+import { usar } from '../i18n';
 
 // Ordem da home: site grátis, extras pagos do site, serviços sob medida.
 // A seção de projetos entra entre Processo e Sobre quando houver casos reais aprovados.
-const dados = [{ '@type': 'WebSite', url: 'https://tauatech.com', name: 'TauáTech', inLanguage: 'pt-BR', publisher: { '@id': 'https://tauatech.com/#empresa' } }];
+const { t } = usar(Astro.url);
+const dados = [{ '@type': 'WebSite', url: 'https://tauatech.com', name: 'TauáTech', inLanguage: t.html, publisher: { '@id': 'https://tauatech.com/#empresa' } }];
 ---
-<Base
-  titulo="Crie seu site grátis | TauáTech"
-  descricao="Escolha entre 106 templates, mude tudo conversando com a IA e baixe seu site grátis. Domínio, publicação e serviços sob medida, só se você quiser."
-  dados={dados}
->
+<Base pagina={{ tipo: 'home' }} titulo={t.home.seo.titulo} descricao={t.home.seo.descricao} dados={dados}>
   <Abertura sangrado>
-    <h1>Crie seu site grátis.</h1>
-    <p class="lead">Conte o que a sua empresa faz, escolha um template e mude textos, cores e fotos conversando com a IA. Depois é só baixar.</p>
+    <h1>{t.home.titulo}</h1>
+    <p class="lead">{t.home.lead}</p>
     <PedirSite />
     <Mural slot="painel" />
   </Abertura>

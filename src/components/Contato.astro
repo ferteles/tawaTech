@@ -1,38 +1,42 @@
 ---
 import IconeWhatsApp from './IconeWhatsApp.astro';
 import { empresa, linkWhatsApp } from '../data/empresa';
-import { assuntosSite } from '../data/criador';
-import { grupos } from '../data/servicos';
+import { montarMensagem } from '../data/mensagem';
+import { usar } from '../i18n';
 
 interface Props { assunto?: string }
 const { assunto } = Astro.props;
-const inicial = linkWhatsApp(assunto ? `Olá! Quero conversar sobre: ${assunto}.` : undefined);
+const { t } = usar(Astro.url);
+const c = t.contato;
+const inicial = linkWhatsApp(montarMensagem(c, assunto));
+const assuntosSite = [...t.gratis.extras.map((e) => e.assunto), c.duvidaSite];
+const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto: c.projeto, assuntoEmail: c.assuntoEmail });
 ---
 <section class="vermelho sec" id="contato">
   <div class="w">
     <div>
-      <h2>Conte o que você precisa</h2>
-      <p class="lead">Escreva do seu jeito. A gente responde com perguntas e com os próximos passos.</p>
+      <h2>{c.titulo}</h2>
+      <p class="lead">{c.lead}</p>
       <ul>
         <li><a href={inicial} target="_blank" rel="noopener" aria-label={`WhatsApp ${empresa.telefone}`}>{empresa.telefone}</a></li>
         <li><a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
       </ul>
     </div>
-    <form id="form-contato" data-whatsapp={empresa.whatsapp} data-email={empresa.email}>
-      <label for="assunto">Assunto
+    <form id="form-contato" data-whatsapp={empresa.whatsapp} data-email={empresa.email} data-textos={textos}>
+      <label for="assunto">{c.assunto}
         <select id="assunto">
-          <option value="">Ainda não sei</option>
-          <optgroup label="Site grátis e extras">{assuntosSite.map((a) => <option>{a}</option>)}</optgroup>
-          {grupos.map((g) => (
+          <option value="">{c.naoSei}</option>
+          <optgroup label={c.grupoSite}>{assuntosSite.map((a) => <option>{a}</option>)}</optgroup>
+          {t.grupos.map((g) => (
             <optgroup label={g.nome}>{g.servicos.map((s) => <option selected={s.nome === assunto}>{s.nome}</option>)}</optgroup>
           ))}
         </select>
       </label>
-      <label for="nome">Seu nome<input id="nome" autocomplete="name" /></label>
-      <label for="mensagem">O que está acontecendo?<textarea id="mensagem" placeholder="Ex.: cada pedido da loja é conferido à mão."></textarea></label>
-      <a class="bt" id="por-whatsapp" href={inicial} target="_blank" rel="noopener"><IconeWhatsApp />Continuar no WhatsApp</a>
-      <a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>Mandar por e-mail</a>
-      <small>A mensagem abre pronta no seu aplicativo. Nada fica guardado neste site.</small>
+      <label for="nome">{c.nome}<input id="nome" autocomplete="name" /></label>
+      <label for="mensagem">{c.mensagem}<textarea id="mensagem" placeholder={c.exemplo}></textarea></label>
+      <a class="bt" id="por-whatsapp" href={inicial} target="_blank" rel="noopener"><IconeWhatsApp />{c.whatsapp}</a>
+      <a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>{c.email}</a>
+      <small>{c.aviso}</small>
     </form>
   </div>
 </section>
@@ -57,21 +61,19 @@ const inicial = linkWhatsApp(assunto ? `Olá! Quero conversar sobre: ${assunto}.
 </style>
 
 <script>
+  import { montarMensagem, type TextosMensagem } from '../data/mensagem';
+
   const form = document.getElementById('form-contato') as HTMLFormElement;
   const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
   const { whatsapp, email } = form.dataset;
+  const textos: TextosMensagem = JSON.parse(form.dataset.textos!);
 
   function montar() {
     const assunto = campo('assunto').value;
-    const nome = campo('nome').value.trim();
-    const texto = campo('mensagem').value.trim();
-    const mensagem = [
-      `Olá!${nome ? ` Sou ${nome}.` : ''} Quero conversar sobre${assunto ? `: ${assunto}.` : ' um projeto.'}`,
-      texto,
-    ].filter(Boolean).join('\n\n');
+    const mensagem = montarMensagem(textos, assunto, campo('nome').value.trim(), campo('mensagem').value.trim());
     (document.getElementById('por-whatsapp') as HTMLAnchorElement).href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
     (document.getElementById('por-email') as HTMLAnchorElement).href =
-      `mailto:${email}?subject=${encodeURIComponent(assunto || 'Novo projeto')}&body=${encodeURIComponent(mensagem)}`;
+      `mailto:${email}?subject=${encodeURIComponent(assunto || textos.assuntoEmail)}&body=${encodeURIComponent(mensagem)}`;
   }
 
   form.addEventListener('input', montar);

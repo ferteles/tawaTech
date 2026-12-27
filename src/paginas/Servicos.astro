@@ -1,25 +1,25 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ChamadaGratis from '../../components/ChamadaGratis.astro';
-import Contato from '../../components/Contato.astro';
-import { grupos, linkServico } from '../../data/servicos';
+import Base from '../layouts/Base.astro';
+import ChamadaGratis from '../components/ChamadaGratis.astro';
+import Contato from '../components/Contato.astro';
+import { usar } from '../i18n';
+
+const { t, servico } = usar(Astro.url);
+const textos = t.servicos.pagina;
 ---
-<Base
-  titulo="Serviços | TauáTech"
-  descricao="Os nove serviços da TauáTech: sites, lojas virtuais, sistemas e aplicativos, integrações, automação e IA, dados, manutenção, infraestrutura e recuperação."
->
+<Base pagina={{ tipo: 'servicos' }} titulo={textos.seo.titulo} descricao={textos.seo.descricao}>
   <section class="topo w">
-    <h1>Serviços</h1>
-    <p class="lead">Criar o que o seu cliente usa, conectar os sistemas por trás e cuidar para tudo continuar no ar.</p>
+    <h1>{textos.titulo}</h1>
+    <p class="lead">{textos.lead}</p>
   </section>
   <ChamadaGratis />
   <div class="fim"></div>
-  {grupos.map((g) => (
+  {t.grupos.map((g) => (
     <section class="grupo w">
       <div><h2>{g.nome}</h2><p>{g.resumo}</p></div>
       <ul>
         {g.servicos.map((s) => (
-          <li><h3><a class="traco" href={linkServico(s.slug)}>{s.nome}</a></h3><p>{s.descricao}</p></li>
+          <li><h3><a class="traco" href={servico(s.id)}>{s.nome}</a></h3><p>{s.descricao}</p></li>
         ))}
       </ul>
     </section>

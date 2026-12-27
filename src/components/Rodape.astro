@@ -1,31 +1,33 @@
 ---
 import Logo from './Logo.astro';
-import { empresa, linkWhatsApp } from '../data/empresa';
-import { criador } from '../data/criador';
-import { grupos, linkServico } from '../data/servicos';
+import { empresa, linkWhatsApp, NOVO_SITE } from '../data/empresa';
+import { montarMensagem } from '../data/mensagem';
+import { usar } from '../i18n';
+
+const { t, servico, secao } = usar(Astro.url);
 ---
 <footer>
   <div class="w">
     <div class="grade">
       <div class="marca">
         <Logo />
-        <p>Site grátis para começar. Serviços sob medida para crescer.</p>
+        <p>{t.rodape.frase}</p>
       </div>
-      <nav aria-label="Site grátis">
-        <h2>Site</h2>
-        <a class="traco" href={criador.novoSite}>Criar site grátis</a>
-        <a class="traco" href="/#gratis">Domínio e publicação</a>
+      <nav aria-label={t.gratis.nome}>
+        <h2>{t.rodape.site}</h2>
+        <a class="traco" href={NOVO_SITE}>{t.criar}</a>
+        <a class="traco" href={secao('gratis')}>{t.rodape.extras}</a>
       </nav>
-      {grupos.map((g) => (
-        <nav aria-label={`Serviços: ${g.nome}`}>
+      {t.grupos.map((g) => (
+        <nav aria-label={`${t.rodape.servicosDe}: ${g.nome}`}>
           <h2>{g.nome}</h2>
-          {g.servicos.map((s) => <a class="traco" href={linkServico(s.slug)}>{s.nome}</a>)}
+          {g.servicos.map((s) => <a class="traco" href={servico(s.id)}>{s.nome}</a>)}
         </nav>
       ))}
       <div>
-        <h2>Contato</h2>
-        <a class="traco" href={linkWhatsApp()} target="_blank" rel="noopener">WhatsApp</a>
-        <a class="traco" href={`mailto:${empresa.email}`}>E-mail</a>
+        <h2>{t.rodape.contato}</h2>
+        <a class="traco" href={linkWhatsApp(montarMensagem(t.contato))} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="traco" href={`mailto:${empresa.email}`}>{t.rodape.email}</a>
       </div>
     </div>
     <p class="pe"><span>{empresa.razaoSocial}</span><span>CNPJ {empresa.cnpj}</span></p>

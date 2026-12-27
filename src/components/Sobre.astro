@@ -1,19 +1,15 @@
 ---
 import { empresa } from '../data/empresa';
-const fatos = [
-  ['Empresa', empresa.razaoSocial],
-  ['Atendimento', 'Brasil'],
-  ['Web', 'React, Next.js, TypeScript'],
-  ['Aplicativos', 'iPhone e Android'],
-  ['Servidor e dados', 'Node.js, APIs, Analytics, BI'],
-];
+import { usar } from '../i18n';
+const { t } = usar(Astro.url);
+const fatos = [[t.sobre.empresa, empresa.razaoSocial], ...t.sobre.fatos];
 ---
 <section class="branco sec" id="sobre">
   <div class="w">
     <div>
-      <h2>Engenharia e produto, juntos</h2>
-      <p class="lead">A complexidade fica no código, longe de quem usa.</p>
-      <p class="texto">Criamos soluções técnicas para problemas específicos: sistemas estáveis, fáceis de usar e prontos para crescer com o negócio.</p>
+      <h2>{t.sobre.titulo}</h2>
+      <p class="lead">{t.sobre.lead}</p>
+      <p class="texto">{t.sobre.texto}</p>
     </div>
     <dl>{fatos.map(([nome, valor]) => <div><dt>{nome}</dt><dd>{valor}</dd></div>)}</dl>
   </div>

@@ -1,16 +1,18 @@
 ---
 /** Caixa que leva a descrição do site para a Tauá. Funciona sem JavaScript. */
-import { criador } from '../data/criador';
-const link = (q: string) => `${criador.novoSite}?q=${encodeURIComponent(q)}`;
+import { NOVO_SITE } from '../data/empresa';
+import { usar } from '../i18n';
+const { t } = usar(Astro.url);
+const link = (q: string) => `${NOVO_SITE}?q=${encodeURIComponent(q)}`;
 ---
-<form action={criador.novoSite} method="get">
-  <label for="q">Que site você quer criar?</label>
+<form action={NOVO_SITE} method="get">
+  <label for="q">{t.home.pergunta}</label>
   <div>
-    <input id="q" name="q" type="text" maxlength="2000" autocomplete="off" placeholder="Uma padaria com encomendas…" />
-    <button class="bt" type="submit">Criar site grátis</button>
+    <input id="q" name="q" type="text" maxlength="2000" autocomplete="off" placeholder={t.home.exemplo} />
+    <button class="bt" type="submit">{t.criar}</button>
   </div>
 </form>
-<p>Ou comece por {criador.exemplos.map((e, i) => <>{i > 0 && ', '}<a href={link(e)}>{e.toLowerCase()}</a></>)}.</p>
+<p>{t.home.comecePor} {t.home.atalhos.map((e, i) => <>{i > 0 && ', '}<a href={link(e)}>{e.toLowerCase()}</a></>)}.</p>
 
 <style>
   form { width: 100%; max-width: 620px; margin-top: 32px; }
@@ -21,5 +23,5 @@ const link = (q: string) => `${criador.novoSite}?q=${encodeURIComponent(q)}`;
   input:focus-visible { outline-offset: 0; }
   p { margin-top: 14px; color: var(--chumbo); font-size: 16px; line-height: 2; }
   a { color: var(--grafite); text-underline-offset: 5px; padding-block: 5px; }
-  @media (max-width: 1100px) { div { display: grid; } }
+  @media (max-width: 1320px) { div { display: grid; } }
 </style>

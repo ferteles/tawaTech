@@ -1,16 +1,11 @@
 ---
-const etapas = [
-  ['Conversa', 'Você conta o problema e a gente faz perguntas.'],
-  ['Proposta', 'O que será feito, em quanto tempo e por quanto.'],
-  ['Desenvolvimento', 'Você testa cada parte assim que ela fica pronta.'],
-  ['Lançamento', 'Publicação, treinamento e documentação.'],
-  ['Acompanhamento', 'Correções e melhorias a partir do uso real.'],
-];
+import { usar } from '../i18n';
+const { t } = usar(Astro.url);
 ---
 <section class="sec w" id="processo">
-  <h2>Como trabalhamos</h2>
-  <p class="lead">Nos serviços sob medida são cinco etapas, com a sua participação em todas.</p>
-  <ol>{etapas.map(([nome, texto]) => <li><h3>{nome}</h3><p>{texto}</p></li>)}</ol>
+  <h2>{t.processo.titulo}</h2>
+  <p class="lead">{t.processo.lead}</p>
+  <ol>{t.processo.etapas.map(([nome, texto]) => <li><h3>{nome}</h3><p>{texto}</p></li>)}</ol>
 </section>
 
 <style>

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 ---
-<Base titulo="Página não encontrada | TauáTech" descricao="Esta página não existe ou mudou de endereço." semIndice>
+<Base titulo="Página não encontrada | TauáTech" descricao="Esta página não existe ou mudou de endereço.">
   <section class="w sec">
     <h1>Esta página não existe</h1>
     <p class="lead">O endereço pode ter mudado ou estar escrito errado.</p>
@@ -9,5 +9,15 @@ import Base from '../layouts/Base.astro';
       <a class="bt" href="/">Ir para o início</a>
       <a class="bt bt--vazado" href="/servicos">Ver os serviços</a>
     </div>
+    <ul>
+      <li lang="en">This page doesn’t exist. <a href="/en">Go to the home page</a></li>
+      <li lang="es">Esta página no existe. <a href="/es">Ir al inicio</a></li>
+    </ul>
   </section>
 </Base>
+
+<style>
+  ul { margin-top: 48px; }
+  li { padding: 8px 0; }
+  li a { display: inline-block; padding: 6px 0; text-underline-offset: 5px; }
+</style>

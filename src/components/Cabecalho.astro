@@ -1,14 +1,18 @@
 ---
 import Logo from './Logo.astro';
-import { criador } from '../data/criador';
-import { caminhoLimpo } from '../data/rotas';
+import { NOVO_SITE } from '../data/empresa';
+import { caminhoLimpo, endereco, idiomas, usar, type Idioma, type Pagina } from '../i18n';
+
+interface Props { pagina?: Pagina }
+const { pagina = { tipo: 'home' } } = Astro.props;
+const { idioma, t, secao, servicos } = usar(Astro.url);
 
 const links = [
-  ['Site grátis', '/#gratis'],
-  ['Serviços', '/servicos'],
-  ['Como trabalhamos', '/#processo'],
-  ['Sobre', '/#sobre'],
-  ['Contato', '/#contato'],
+  [t.menu.gratis, secao('gratis')],
+  [t.menu.servicos, servicos],
+  [t.menu.processo, secao('processo')],
+  [t.menu.sobre, secao('sobre')],
+  [t.menu.contato, secao('contato')],
 ];
 const aqui = caminhoLimpo(Astro.url.pathname);
 const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href + '/') ? 'true' : undefined);
@@ -16,11 +20,16 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
 <header>
   <div class="w">
     <Logo />
-    <nav id="menu" aria-label="Principal">
+    <nav id="menu" aria-label={t.menu.rotulo}>
       {links.map(([nome, href]) => <a class="traco" href={href} aria-current={marca(href)}>{nome}</a>)}
+      <ul aria-label={t.menu.idiomas}>
+        {(Object.keys(idiomas) as Idioma[]).map((i) => (
+          <li><a href={endereco(i, pagina)} lang={idiomas[i].html} hreflang={idiomas[i].html} aria-label={idiomas[i].nome} aria-current={i === idioma ? 'true' : undefined}>{i.toUpperCase()}</a></li>
+        ))}
+      </ul>
     </nav>
-    <a class="bt" href={criador.novoSite}>Criar site<span>&nbsp;grátis</span></a>
-    <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+    <a class="bt" href={NOVO_SITE}>{t.menu.criar[0]}<span>&nbsp;{t.menu.criar[1].trim()}</span></a>
+    <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menu.abrir}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 6h20M2 12h20M2 18h20" /></svg>
     </button>
   </div>
@@ -32,10 +41,13 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
   nav { display: flex; gap: 4px; margin-left: auto; }
   nav a { padding: 12px; font-size: 16px; }
   nav a[aria-current] { font-weight: 700; }
+  nav ul { display: flex; margin-left: 12px; padding-left: 12px; border-left: 1px solid var(--linha); }
+  nav li a { display: block; padding: 12px 8px; color: var(--chumbo); text-decoration: none; }
+  nav li a:hover, nav li a[aria-current] { color: var(--grafite); text-decoration: underline; text-decoration-color: var(--vermelho); text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .bt { gap: 0; min-height: 44px; padding: 8px 16px; font-size: 16px; }
   @media (max-width: 380px) { .bt span { display: none; } }
   button { display: none; width: 44px; height: 44px; padding: 10px; border: 0; background: none; color: inherit; cursor: pointer; }
-  @media (max-width: 1000px) {
+  @media (max-width: 1180px) {
     .w { gap: 12px; }
     .bt { margin-left: auto; }
     :global(.js) button { display: block; }
@@ -47,6 +59,8 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
     }
     :global(.js) nav.aberto { display: flex; }
     nav a { padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 19px; }
+    nav ul { margin: 8px 0 0 -14px; padding: 0; border: 0; }
+    nav li a { padding: 12px 14px; border: 0; }
     :global(html:not(.js)) .w { flex-wrap: wrap; padding-block: 8px; }
     :global(html:not(.js)) nav { order: 3; width: 100%; margin: 0; gap: 0 20px; }
   }
