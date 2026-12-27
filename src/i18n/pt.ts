@@ -4,7 +4,7 @@ export const pt = {
   html: 'pt-BR',
   og: 'pt_BR',
   nome: 'Português',
-  rotas: { servicos: 'servicos' },
+  rotas: { servicos: 'servicos', privacidade: 'privacidade' },
 
   menu: {
     pular: 'Pular para o conteúdo',
@@ -145,6 +145,7 @@ export const pt = {
     extras: 'Domínio e publicação',
     servicosDe: 'Serviços',
     contato: 'Contato',
+    privacidade: 'Política de privacidade',
     email: 'E-mail',
   },
 
@@ -280,7 +281,7 @@ export const pt = {
             'As atualizações estão paradas há muito tempo.',
           ],
           prepare: ['O endereço do site ou do sistema', 'O que mais incomoda hoje', 'Quem tem acesso ao código e ao servidor'],
-          seo: { titulo: 'Manutenção de sites e sistemas', descricao: 'Correções, melhorias e atualizações de segurança para sites e sistemas que já estão no ar.' },
+          seo: { titulo: 'Manutenção de sites e sistemas', descricao: 'Suporte para sites e sistemas que já estão no ar: correções, atualizações de segurança e melhorias feitas por ordem de prioridade.' },
         },
         {
           id: 'infraestrutura-e-devops',
@@ -296,7 +297,7 @@ export const pt = {
             'Ninguém sabe se o backup funciona.',
           ],
           prepare: ['Onde o sistema está hospedado', 'O que acontece quando ele para', 'Quem publica as mudanças hoje'],
-          seo: { titulo: 'Infraestrutura e DevOps', descricao: 'Servidores, publicação automatizada, backup e monitoramento para manter o seu sistema no ar.' },
+          seo: { titulo: 'Infraestrutura e DevOps', descricao: 'Servidores, publicação automatizada, backup e monitoramento com alertas para manter o seu sistema no ar, com tudo documentado.' },
         },
         {
           id: 'recuperacao-de-sistemas',

@@ -13,3 +13,6 @@ export const NOVO_SITE = 'https://app.tauatech.com/sites/new';
 
 /** Link do WhatsApp com a mensagem já escrita. */
 export const linkWhatsApp = (mensagem: string) => `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+
+/** Conta do Google AdSense: a meta tag no Base.astro e o /ads.txt confirmam que o site é nosso. */
+export const ADSENSE = 'pub-5888892627677961';

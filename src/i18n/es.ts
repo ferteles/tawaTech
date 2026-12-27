@@ -5,7 +5,7 @@ export const es: Textos = {
   html: 'es',
   og: 'es_ES',
   nome: 'Español',
-  rotas: { servicos: 'servicios' },
+  rotas: { servicos: 'servicios', privacidade: 'privacidad' },
 
   menu: {
     pular: 'Saltar al contenido',
@@ -145,6 +145,7 @@ export const es: Textos = {
     extras: 'Dominio y publicación',
     servicosDe: 'Servicios',
     contato: 'Contacto',
+    privacidade: 'Política de privacidad',
     email: 'Correo',
   },
 
@@ -278,7 +279,7 @@ export const es: Textos = {
             'Las actualizaciones llevan mucho tiempo detenidas.',
           ],
           prepare: ['La dirección del sitio o del sistema', 'Qué es lo que más molesta hoy', 'Quién tiene acceso al código y al servidor'],
-          seo: { titulo: 'Mantenimiento de sitios y sistemas', descricao: 'Correcciones, mejoras y actualizaciones de seguridad para sitios y sistemas que ya están en línea.' },
+          seo: { titulo: 'Mantenimiento de sitios y sistemas', descricao: 'Soporte para sitios y sistemas que ya están en línea: correcciones, actualizaciones de seguridad y mejoras por orden de prioridad.' },
         },
         {
           id: 'infraestrutura-e-devops',
@@ -294,7 +295,7 @@ export const es: Textos = {
             'Nadie sabe si la copia de seguridad funciona.',
           ],
           prepare: ['Dónde está alojado el sistema', 'Qué pasa cuando se detiene', 'Quién publica los cambios hoy'],
-          seo: { titulo: 'Infraestructura y DevOps', descricao: 'Servidores, publicación automatizada, copia de seguridad y monitoreo para mantener tu sistema en línea.' },
+          seo: { titulo: 'Infraestructura y DevOps', descricao: 'Servidores, publicación automatizada, copia de seguridad y monitoreo con alertas para mantener tu sistema en línea, con todo documentado.' },
         },
         {
           id: 'recuperacao-de-sistemas',

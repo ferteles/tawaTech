@@ -5,7 +5,7 @@ import { usar } from '../i18n';
 const { t } = usar(Astro.url);
 const link = (q: string) => `${NOVO_SITE}?q=${encodeURIComponent(q)}`;
 ---
-<form action={NOVO_SITE} method="get">
+<form data-clarity-mask="true" action={NOVO_SITE} method="get">
   <label for="q">{t.home.pergunta}</label>
   <div>
     <input id="q" name="q" type="text" maxlength="2000" autocomplete="off" placeholder={t.home.exemplo} />

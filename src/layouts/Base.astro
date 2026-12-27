@@ -6,8 +6,9 @@ import fonte700 from '@fontsource/anonymous-pro/files/anonymous-pro-latin-700-no
 import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import { anuncios } from '../data/anuncios';
 import { clarity } from '../data/clarity';
-import { empresa } from '../data/empresa';
+import { ADSENSE, empresa } from '../data/empresa';
 import { caminhoLimpo, endereco, idiomas, usar, type Idioma, type Pagina } from '../i18n';
 
 /** Sem `pagina` (erro 404), a página fica fora do Google e o seletor de idioma leva à home. */
@@ -43,6 +44,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org
     {pagina ? <link rel="canonical" href={url} /> : <meta name="robots" content="noindex" />}
     {pagina && versoes.map((v) => <link rel="alternate" hreflang={v.html} href={v.url} />)}
     {pagina && <link rel="alternate" hreflang="x-default" href={versoes[0].url} />}
+    <meta name="google-adsense-account" content={`ca-${ADSENSE}`} />
     <meta name="theme-color" content="#f4f5f6" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="preload" href={fonte400} as="font" type="font/woff2" crossorigin />
@@ -62,6 +64,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script is:inline type="application/ld+json" set:html={jsonLd} />
     <script is:inline set:html={clarity} />
+    {pagina && pagina.tipo !== 'privacidade' && <script is:inline set:html={anuncios} />}
   </head>
   <body>
     <a class="pular" href="#conteudo">{t.menu.pular}</a>

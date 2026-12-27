@@ -84,6 +84,16 @@ docker exec caddy-proxy caddy reload --force --config /etc/caddy/Caddyfile
 
 Quando `https://tauatech.com` e `https://www.tauatech.com` abrirem com cadeado, ligue a nuvem laranja nos dois, como no `app`. Com ela, **Always Use HTTPS** (em SSL/TLS → Edge Certificates) leva quem digita `http://` para o endereço seguro. O `Caddyfile` criado pelo painel não faz isso sozinho.
 
+### Páginas mais rápidas (opcional)
+
+A Cloudflare não guarda páginas HTML por conta própria, e cada visita vai até a VPS. Para ela guardar, abra **Caching → Cache Rules**, crie uma regra e use:
+
+- **Quando:** Hostname é igual a `tauatech.com` (só ele: `app` e `sites` não podem entrar)
+- **Então:** *Eligible for cache*
+- **Edge TTL:** usar o cabeçalho do servidor (*Use cache-control header if present*)
+
+O site pede 5 minutos (`Cloudflare-CDN-Cache-Control`, em `docker/Caddyfile`). Depois de publicar, a versão nova pode levar esse tempo para aparecer; para ver na hora, use **Caching → Configuration → Purge Everything**.
+
 ## 4. Conferir
 
 ```bash

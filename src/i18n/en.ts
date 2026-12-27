@@ -5,7 +5,7 @@ export const en: Textos = {
   html: 'en',
   og: 'en_US',
   nome: 'English',
-  rotas: { servicos: 'services' },
+  rotas: { servicos: 'services', privacidade: 'privacy' },
 
   menu: {
     pular: 'Skip to content',
@@ -145,6 +145,7 @@ export const en: Textos = {
     extras: 'Domain and hosting',
     servicosDe: 'Services',
     contato: 'Contact',
+    privacidade: 'Privacy policy',
     email: 'Email',
   },
 
@@ -278,7 +279,7 @@ export const en: Textos = {
             'Updates have been on hold for a long time.',
           ],
           prepare: ['The address of the website or system', 'What bothers you most today', 'Who has access to the code and the server'],
-          seo: { titulo: 'Website and system maintenance', descricao: 'Fixes, improvements and security updates for websites and systems that are already online.' },
+          seo: { titulo: 'Website and system maintenance', descricao: 'Support for websites and systems that are already online: fixes, security updates and improvements made in order of priority.' },
         },
         {
           id: 'infraestrutura-e-devops',
@@ -294,7 +295,7 @@ export const en: Textos = {
             'Nobody knows if the backup works.',
           ],
           prepare: ['Where the system is hosted', 'What happens when it stops', 'Who publishes changes today'],
-          seo: { titulo: 'Infrastructure and DevOps', descricao: 'Servers, automated releases, backup and monitoring to keep your system online.' },
+          seo: { titulo: 'Infrastructure and DevOps', descricao: 'Servers, automated releases, backup and monitoring with alerts to keep your system online, with everything documented.' },
         },
         {
           id: 'recuperacao-de-sistemas',

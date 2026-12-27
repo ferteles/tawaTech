@@ -19,10 +19,10 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
       <p class="lead">{c.lead}</p>
       <ul>
         <li><a href={inicial} target="_blank" rel="noopener" aria-label={`WhatsApp ${empresa.telefone}`}>{empresa.telefone}</a></li>
-        <li><a href={`mailto:${empresa.email}`}>{empresa.email}</a></li>
+        <li><!--email_off--><a href={`mailto:${empresa.email}`}>{empresa.email}</a><!--/email_off--></li>
       </ul>
     </div>
-    <form id="form-contato" data-whatsapp={empresa.whatsapp} data-email={empresa.email} data-textos={textos}>
+    <form id="form-contato" data-clarity-mask="true" data-whatsapp={empresa.whatsapp} data-email={empresa.email} data-textos={textos}>
       <label for="assunto">{c.assunto}
         <select id="assunto">
           <option value="">{c.naoSei}</option>
@@ -35,7 +35,7 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
       <label for="nome">{c.nome}<input id="nome" autocomplete="name" /></label>
       <label for="mensagem">{c.mensagem}<textarea id="mensagem" placeholder={c.exemplo}></textarea></label>
       <a class="bt" id="por-whatsapp" href={inicial} target="_blank" rel="noopener"><IconeWhatsApp />{c.whatsapp}</a>
-      <a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>{c.email}</a>
+      <!--email_off--><a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>{c.email}</a><!--/email_off-->
       <small>{c.aviso}</small>
     </form>
   </div>
