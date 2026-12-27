@@ -1,12 +1,12 @@
 ---
-import { NOVO_SITE } from '../data/empresa';
+import { APP } from '../data/empresa';
 import { usar } from '../i18n';
 const { t } = usar(Astro.url);
 ---
 <aside class="branco" aria-label={t.gratis.nome}>
   <div class="w">
     <div><h2>{t.gratis.chamada}</h2><p>{t.gratis.chamadaTexto}</p></div>
-    <a class="bt" href={NOVO_SITE}>{t.criar}</a>
+    <a class="bt" href={APP}>{t.criar}</a>
   </div>
 </aside>
 

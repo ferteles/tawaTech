@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { empresa, linkWhatsApp, NOVO_SITE } from '../data/empresa';
+import { empresa, linkWhatsApp, APP } from '../data/empresa';
 import { montarMensagem } from '../data/mensagem';
 import { usar } from '../i18n';
 
@@ -15,7 +15,7 @@ const { t, servico, secao, privacidade } = usar(Astro.url);
       </div>
       <nav aria-label={t.gratis.nome}>
         <h2>{t.rodape.site}</h2>
-        <a class="traco" href={NOVO_SITE}>{t.criar}</a>
+        <a class="traco" href={APP}>{t.criar}</a>
         <a class="traco" href={secao('gratis')}>{t.rodape.extras}</a>
       </nav>
       {t.grupos.map((g) => (

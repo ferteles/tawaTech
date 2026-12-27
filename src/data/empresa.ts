@@ -8,8 +8,11 @@ export const empresa = {
   whatsapp: '5561982009880',
 };
 
-/** Onde começa um site na Tauá. Recebe a descrição em ?q= e passa pelo cadastro. */
-export const NOVO_SITE = 'https://app.tauatech.com/sites/new';
+/** Home da Tauá: destino dos botões "Criar site grátis". */
+export const APP = 'https://app.tauatech.com/';
+
+/** Onde começa um site já com a descrição, em ?q=. Passa pelo cadastro. */
+export const NOVO_SITE = `${APP}sites/new`;
 
 /** Link do WhatsApp com a mensagem já escrita. */
 export const linkWhatsApp = (mensagem: string) => `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensagem)}`;

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { NOVO_SITE } from '../data/empresa';
+import { APP } from '../data/empresa';
 import { caminhoLimpo, endereco, idiomas, usar, type Idioma, type Pagina } from '../i18n';
 
 interface Props { pagina?: Pagina }
@@ -28,7 +28,7 @@ const marca = (href: string) => (href === aqui ? 'page' : aqui.startsWith(href +
         ))}
       </ul>
     </nav>
-    <a class="bt" href={NOVO_SITE}>{t.menu.criar[0]}<span>&nbsp;{t.menu.criar[1].trim()}</span></a>
+    <a class="bt" href={APP}>{t.menu.criar[0]}<span>&nbsp;{t.menu.criar[1].trim()}</span></a>
     <button id="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label={t.menu.abrir}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M2 6h20M2 12h20M2 18h20" /></svg>
     </button>

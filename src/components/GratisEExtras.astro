@@ -1,5 +1,5 @@
 ---
-import { NOVO_SITE } from '../data/empresa';
+import { APP } from '../data/empresa';
 import { usar } from '../i18n';
 const g = usar(Astro.url).t.gratis;
 const { criar } = usar(Astro.url).t;
@@ -11,7 +11,7 @@ const { criar } = usar(Astro.url).t;
       <h3>{g.nome}</h3>
       <p class="preco">{g.preco}</p>
       <ul>{g.itens.map((item) => <li>{item}</li>)}</ul>
-      <a class="bt" href={NOVO_SITE}>{criar}</a>
+      <a class="bt" href={APP}>{criar}</a>
     </div>
     <div class="extras">
       <h3>{g.extrasNome}</h3>

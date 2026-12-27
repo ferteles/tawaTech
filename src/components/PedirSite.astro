@@ -1,11 +1,11 @@
 ---
 /** Caixa que leva a descrição do site para a Tauá. Funciona sem JavaScript. */
-import { NOVO_SITE } from '../data/empresa';
+import { APP, NOVO_SITE } from '../data/empresa';
 import { usar } from '../i18n';
 const { t } = usar(Astro.url);
 const link = (q: string) => `${NOVO_SITE}?q=${encodeURIComponent(q)}`;
 ---
-<form data-clarity-mask="true" action={NOVO_SITE} method="get">
+<form id="pedir-site" data-home={APP} data-clarity-mask="true" action={NOVO_SITE} method="get">
   <label for="q">{t.home.pergunta}</label>
   <div>
     <input id="q" name="q" type="text" maxlength="2000" autocomplete="off" placeholder={t.home.exemplo} />
@@ -13,6 +13,16 @@ const link = (q: string) => `${NOVO_SITE}?q=${encodeURIComponent(q)}`;
   </div>
 </form>
 <p>{t.home.comecePor} {t.home.atalhos.map((e, i) => <>{i > 0 && ', '}<a href={link(e)}>{e.toLowerCase()}</a></>)}.</p>
+
+<script>
+  // sem nada escrito, o botão leva à home da Tauá, como os outros "Criar site grátis"
+  const form = document.getElementById('pedir-site') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    if ((form.elements.namedItem('q') as HTMLInputElement).value.trim()) return;
+    e.preventDefault();
+    location.href = form.dataset.home!;
+  });
+</script>
 
 <style>
   form { width: 100%; max-width: 620px; margin-top: 32px; }
