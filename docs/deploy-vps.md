@@ -82,7 +82,7 @@ O certificado sai quando o DNS já aponta para a VPS. Isso pode levar alguns min
 docker exec caddy-proxy caddy reload --force --config /etc/caddy/Caddyfile
 ```
 
-Quando `https://tauatech.com` e `https://www.tauatech.com` abrirem com cadeado, ligue a nuvem laranja nos dois, se quiser a proteção da Cloudflare, como no `app`.
+Quando `https://tauatech.com` e `https://www.tauatech.com` abrirem com cadeado, ligue a nuvem laranja nos dois, como no `app`. Com ela, **Always Use HTTPS** (em SSL/TLS → Edge Certificates) leva quem digita `http://` para o endereço seguro. O `Caddyfile` criado pelo painel não faz isso sozinho.
 
 ## 4. Conferir
 
