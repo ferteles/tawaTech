@@ -6,6 +6,7 @@ import fonte700 from '@fontsource/anonymous-pro/files/anonymous-pro-latin-700-no
 import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
+import { clarity } from '../data/clarity';
 import { empresa } from '../data/empresa';
 import { caminhoLimpo, endereco, idiomas, usar, type Idioma, type Pagina } from '../i18n';
 
@@ -60,6 +61,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js')</script>
     <script is:inline type="application/ld+json" set:html={jsonLd} />
+    <script is:inline set:html={clarity} />
   </head>
   <body>
     <a class="pular" href="#conteudo">{t.menu.pular}</a>

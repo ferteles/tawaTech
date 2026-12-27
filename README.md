@@ -27,4 +27,4 @@ O português fica na raiz; os outros idiomas, em `/en` e `/es`. Para mudar um te
 
 As cores seguem o manual da marca v1.1. Nos botões usamos o Carmim (`#C4001A`), porque o texto branco sobre o Vermelho Tauá (`#FF0000`) fica abaixo do contraste mínimo.
 
-O site não usa cookies nem ferramenta de análise. Antes de ligar uma, é preciso ter aviso de cookies e política de privacidade.
+O site usa o Microsoft Clarity (`src/data/clarity.ts`), no mesmo projeto do app Tauá, e carrega para todos os visitantes. **Pendente:** aviso de cookies e link para a política de privacidade.
