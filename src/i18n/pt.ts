@@ -48,10 +48,9 @@ export const pt = {
       'Hospedar onde quiser',
     ],
     extrasNome: 'Extras pagos',
-    extrasLead: 'Seu site já está pronto e você quer ir além. Contrate um ou todos, e saiba o valor antes.',
+    extrasLead: 'Seu site já está pronto e você quer ir além. Contrate um ou os dois, e saiba o valor antes.',
     extras: [
-      { nome: 'Seu domínio', texto: 'O site abre no endereço da sua empresa, como www.suaempresa.com.br.', botao: 'Quero meu domínio', assunto: 'Ligar meu domínio' },
-      { nome: 'Site no ar', preco: 'R$ 20 por mês ou R$ 200 por ano', texto: 'A gente publica no servidor da TauáTech, e você não precisa cuidar de hospedagem.', botao: 'Quero meu site no ar', assunto: 'Colocar meu site no ar' },
+      { nome: 'Site no ar, com o seu domínio', preco: 'R$ 20 por mês ou R$ 200 por ano', texto: 'A gente publica no servidor da TauáTech, no endereço da sua empresa, como www.suaempresa.com.br. O registro do domínio é por sua conta.', botao: 'Quero meu site no ar', assunto: 'Colocar meu site no ar' },
       { nome: 'Mudança sob medida', texto: 'O que o criador não faz: uma função específica, um formulário diferente, a ligação com outro programa.', botao: 'Quero uma mudança', assunto: 'Mudança no meu site' },
     ],
     chamada: 'Só precisa de um site simples?',

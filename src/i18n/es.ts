@@ -49,10 +49,9 @@ export const es: Textos = {
       'Alojarlo donde quieras',
     ],
     extrasNome: 'Extras de pago',
-    extrasLead: 'Tu sitio ya está listo y quieres ir más allá. Contrata uno o todos, y conoce el precio antes.',
+    extrasLead: 'Tu sitio ya está listo y quieres ir más allá. Contrata uno o los dos, y conoce el precio antes.',
     extras: [
-      { nome: 'Tu dominio', texto: 'El sitio abre en la dirección de tu empresa, como www.tuempresa.com.', botao: 'Quiero mi dominio', assunto: 'Conectar mi dominio' },
-      { nome: 'Sitio en línea', preco: 'R$ 20 al mes o R$ 200 al año', texto: 'Lo publicamos en el servidor de TauáTech y no tienes que ocuparte del alojamiento.', botao: 'Quiero mi sitio en línea', assunto: 'Poner mi sitio en línea' },
+      { nome: 'Sitio en línea, con tu dominio', preco: 'R$ 20 al mes o R$ 200 al año', texto: 'Lo publicamos en el servidor de TauáTech, en la dirección de tu empresa, como www.tuempresa.com. El registro del dominio corre por tu cuenta.', botao: 'Quiero mi sitio en línea', assunto: 'Poner mi sitio en línea' },
       { nome: 'Cambio a medida', texto: 'Lo que el creador no hace: una función específica, un formulario diferente, la conexión con otro programa.', botao: 'Quiero un cambio', assunto: 'Un cambio en mi sitio' },
     ],
     chamada: '¿Solo necesitas un sitio sencillo?',
