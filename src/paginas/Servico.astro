@@ -4,6 +4,7 @@ import Abertura from '../components/Abertura.astro';
 import Camadas from '../components/Camadas.astro';
 import ChamadaGratis from '../components/ChamadaGratis.astro';
 import Contato from '../components/Contato.astro';
+import PainelOps from '../components/PainelOps.astro';
 import { camadasDoServico } from '../data/camadas';
 import { empresa } from '../data/empresa';
 import { usar } from '../i18n';
@@ -37,6 +38,7 @@ const dados = [
     <Camadas slot="painel" destaque={camadasDoServico[id]} />
   </Abertura>
   {id === 'sites-e-portais' && <ChamadaGratis />}
+  {id === 'infraestrutura-e-devops' && <PainelOps />}
 
   <section class="sec w colunas">
     <div>

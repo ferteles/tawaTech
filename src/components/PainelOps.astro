@@ -1,0 +1,47 @@
+---
+/** Telas do painel de servidores. Cada uma tem um recorte para o celular, onde a versão larga ficaria ilegível. */
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { usar } from '../i18n';
+
+const { t } = usar(Astro.url);
+const imagens = import.meta.glob<ImageMetadata>('../assets/ops/*.webp', { eager: true, import: 'default' });
+const gerar = (nome: string, widths: number[], sizes: string) => getImage({ src: imagens[`../assets/ops/${nome}.webp`], widths, sizes });
+
+const telas = await Promise.all(t.ops.telas.map(async (tela, i) => ({
+  ...tela,
+  larga: i === 0
+    ? await gerar(tela.id, [960, 1360, 2000, 2720], '(max-width: 1320px) 90vw, 1188px')
+    : await gerar(tela.id, [480, 720, 1320], '(max-width: 1320px) 44vw, 570px'),
+  celular: await gerar(`${tela.id}-celular`, [390, 780], '90vw'),
+})));
+---
+<section class="branco sec" id="painel">
+  <div class="w">
+    <h2>{t.ops.titulo}</h2>
+    <p class="lead">{t.ops.lead}</p>
+    <ul>
+      {telas.map(({ titulo, texto, alt, larga, celular }) => (
+        <li>
+          <picture>
+            <source media="(max-width: 760px)" srcset={celular.srcSet.attribute} sizes="90vw" width={celular.attributes.width} height={celular.attributes.height} />
+            <img src={larga.src} srcset={larga.srcSet.attribute} {...larga.attributes} alt={alt} loading="lazy" decoding="async" />
+          </picture>
+          <div><h3>{titulo}</h3><p>{texto}</p></div>
+        </li>
+      ))}
+    </ul>
+    <p class="nota">{t.ops.nota}</p>
+  </div>
+</section>
+
+<style>
+  .branco { background: var(--branco); }
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 48px; margin-top: 48px; }
+  li:first-child { grid-column: 1 / -1; }
+  img { width: 100%; height: auto; border: 1px solid var(--linha); }
+  h3 { margin-top: 20px; line-height: 1.25; }
+  li p { margin-top: 6px; color: var(--chumbo); }
+  .nota { margin-top: 48px; color: var(--chumbo); font-size: 16px; }
+  @media (max-width: 760px) { ul { grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: 36px; } }
+</style>

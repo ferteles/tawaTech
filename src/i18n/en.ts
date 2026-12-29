@@ -94,6 +94,44 @@ export const en: Textos = {
     todos: 'See all services',
   },
 
+  ops: {
+    titulo: 'Everything on the server, in one panel',
+    lead: 'We built TauáTech Ops to publish, monitor and recover the websites we host.',
+    nota: 'TauáTech Ops screens with sample data. The panel is in Portuguese.',
+    telas: [
+      {
+        id: 'visao',
+        titulo: 'The server right now',
+        texto: 'CPU, memory, disk and network in real time, with history to compare.',
+        alt: 'Server overview: CPU at 23%, memory at 44%, disk at 37%, 9 of 9 containers running, and charts for the last 24 hours.',
+      },
+      {
+        id: 'avisos',
+        titulo: 'An alert when something stops',
+        texto: 'If a website goes down or the disk fills up, the alert arrives in the panel, by email, Telegram or WhatsApp.',
+        alt: 'Notification list: a container that ran out of memory, another with a problem, a finished backup and a nearly full disk.',
+      },
+      {
+        id: 'publicacao',
+        titulo: 'Releases you can follow',
+        texto: 'Each change goes live with one button, shows its progress and stays in the history.',
+        alt: 'A store release in progress, 64% done, on step 7 of 11.',
+      },
+      {
+        id: 'backups',
+        titulo: 'Scheduled backups',
+        texto: 'Copies of databases and files, on the server and off it, restored from the panel.',
+        alt: 'Backup screen: every day at 3 a.m., last run successful, 14 copies on the server and the remote copy up to date.',
+      },
+      {
+        id: 'arquivos',
+        titulo: 'Back to the previous version',
+        texto: 'When a file is replaced or deleted, the panel keeps the earlier version for up to 30 days.',
+        alt: 'List of previous versions of a website’s files, each with a restore button.',
+      },
+    ],
+  },
+
   processo: {
     titulo: 'How we work',
     lead: 'Custom services have five stages, and you take part in all of them.',

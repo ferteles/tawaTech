@@ -94,6 +94,44 @@ export const es: Textos = {
     todos: 'Ver todos los servicios',
   },
 
+  ops: {
+    titulo: 'Todo lo que corre en el servidor, en un solo panel',
+    lead: 'Creamos TauáTech Ops para publicar, supervisar y recuperar los sitios que alojamos.',
+    nota: 'Pantallas de TauáTech Ops con datos de ejemplo. El panel está en portugués.',
+    telas: [
+      {
+        id: 'visao',
+        titulo: 'El servidor ahora',
+        texto: 'CPU, memoria, disco y red en tiempo real, con historial para comparar.',
+        alt: 'Vista general del servidor: CPU al 23%, memoria al 44%, disco al 37%, 9 de 9 contenedores activos y los gráficos de las últimas 24 horas.',
+      },
+      {
+        id: 'avisos',
+        titulo: 'Aviso cuando algo se detiene',
+        texto: 'Si un sitio se cae o el disco se llena, el aviso llega al panel, por correo, Telegram o WhatsApp.',
+        alt: 'Lista de notificaciones: un contenedor que se quedó sin memoria, otro con un problema, una copia de seguridad terminada y el disco casi lleno.',
+      },
+      {
+        id: 'publicacao',
+        titulo: 'Publicación con seguimiento',
+        texto: 'Cada cambio sale en línea con un botón, muestra el avance y queda en el historial.',
+        alt: 'Publicación de una tienda en curso, al 64%, en el paso 7 de 11.',
+      },
+      {
+        id: 'backups',
+        titulo: 'Copias de seguridad programadas',
+        texto: 'Copia de las bases de datos y los archivos, dentro y fuera del servidor, con restauración desde el panel.',
+        alt: 'Pantalla de copias de seguridad: todos los días a las 3 h, última ejecución correcta, 14 copias en el servidor y copia remota al día.',
+      },
+      {
+        id: 'arquivos',
+        titulo: 'Vuelta a la versión anterior',
+        texto: 'Cuando un archivo se reemplaza o se elimina, el panel guarda la versión anterior hasta 30 días.',
+        alt: 'Lista de versiones anteriores de los archivos de un sitio, cada una con un botón para restaurar.',
+      },
+    ],
+  },
+
   processo: {
     titulo: 'Cómo trabajamos',
     lead: 'Los servicios a medida tienen cinco etapas, con tu participación en todas.',

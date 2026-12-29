@@ -21,6 +21,7 @@ Para publicar na VPS, siga [docs/deploy-vps.md](docs/deploy-vps.md).
 | WhatsApp, e-mail, razão social, CNPJ e endereço do app | `src/data/empresa.ts` |
 | Seções da home | `src/paginas/Home.astro` e `src/components/` |
 | Página de cada serviço | `src/paginas/Servico.astro` |
+| Telas do painel na página de Infraestrutura | `src/components/PainelOps.astro` e `src/assets/ops/` |
 | Cores, fonte e espaços | `src/styles/global.css` |
 
 O português fica na raiz; os outros idiomas, em `/en` e `/es`. Para mudar um texto, mude nos três arquivos. O `id` de cada serviço é o mesmo em todos; o `slug`, que forma o endereço, é traduzido.
