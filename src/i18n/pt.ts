@@ -93,6 +93,45 @@ export const pt = {
     todos: 'Ver todos os serviços',
   },
 
+  /** Telas do painel de servidores, na página de Infraestrutura. A imagem é src/assets/ops/<id>.webp. */
+  ops: {
+    titulo: 'Tudo o que roda no servidor, em um painel só',
+    lead: 'Criamos o TauáTech Ops para publicar, acompanhar e recuperar os sites que hospedamos.',
+    nota: 'Telas do TauáTech Ops com dados de exemplo.',
+    telas: [
+      {
+        id: 'visao',
+        titulo: 'O servidor agora',
+        texto: 'CPU, memória, disco e rede em tempo real, com histórico para comparar.',
+        alt: 'Visão geral do servidor: CPU em 23%, memória em 44%, disco em 37%, 9 de 9 containers ativos e os gráficos das últimas 24 horas.',
+      },
+      {
+        id: 'avisos',
+        titulo: 'Aviso quando algo para',
+        texto: 'Se um site cai ou o disco enche, o aviso chega no painel, por e-mail, Telegram ou WhatsApp.',
+        alt: 'Lista de notificações: um container que caiu por falta de memória, outro com problema, um backup concluído e o disco quase cheio.',
+      },
+      {
+        id: 'publicacao',
+        titulo: 'Publicação acompanhada',
+        texto: 'Cada mudança vai ao ar com um botão, mostra o andamento e fica no histórico.',
+        alt: 'Publicação de uma loja em andamento, com 64% concluído, no passo 7 de 11.',
+      },
+      {
+        id: 'backups',
+        titulo: 'Backup com hora marcada',
+        texto: 'Cópia dos bancos e dos arquivos, no servidor e fora dele, com restauração pelo painel.',
+        alt: 'Tela de backups: todos os dias às 3h, última execução com sucesso, 14 cópias no servidor e cópia remota em dia.',
+      },
+      {
+        id: 'arquivos',
+        titulo: 'Volta à versão anterior',
+        texto: 'Quando um arquivo é trocado ou excluído pelo painel, a versão de antes fica guardada por até 30 dias.',
+        alt: 'Lista de versões anteriores de arquivos de um site, cada uma com um botão para restaurar.',
+      },
+    ],
+  },
+
   processo: {
     titulo: 'Como trabalhamos',
     lead: 'Nos serviços sob medida são cinco etapas, com a sua participação em todas.',
