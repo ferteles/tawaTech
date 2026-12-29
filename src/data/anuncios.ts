@@ -2,7 +2,8 @@ import { ADSENSE } from './empresa';
 
 /**
  * Google AdSense com anúncios automáticos: onde e quantos aparecem se decide na conta do Google, que também
- * serve para desligar tudo. Carrega para todos, sem aviso de cookies, como o Clarity (data/clarity.ts).
+ * serve para desligar tudo. Carrega para todos; na Europa, é ele que mostra a mensagem de consentimento
+ * (Privacidade e mensagens, na conta), e o Clarity espera a resposta dela (data/clarity.ts).
  * Só roda em tauatech.com: visitas e cliques de teste contam contra a conta. Fora da página de erro e da
  * política, onde o Google não quer anúncio ou não faz sentido ter.
  */

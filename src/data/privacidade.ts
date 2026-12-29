@@ -16,18 +16,19 @@ export const privacidade: Record<Idioma, Politica> = {
   pt: {
     titulo: 'Política de privacidade',
     descricao: 'Quais dados o site da TauáTech usa, para quê, com quem compartilha e como você pode recusar cookies ou pedir a exclusão.',
-    data: 'Última atualização: 26 de dezembro de 2026',
+    data: 'Última atualização: 28 de dezembro de 2026',
     intro: `Esta política vale para o site tauatech.com, da ${quem}. Ela segue a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Para falar sobre privacidade, escreva para ${email}.`,
     secoes: [
       { titulo: 'Quais dados usamos', itens: [
-        '<strong>Acesso:</strong> o nosso servidor e a Cloudflare recebem o seu endereço IP e os dados do navegador, para entregar e proteger as páginas.',
+        '<strong>Acesso:</strong> o nosso servidor e a Cloudflare recebem o seu endereço IP e os dados do navegador, para entregar e proteger as páginas. A Cloudflare também informa o país da visita, para sabermos quando pedir consentimento.',
         '<strong>Uso das páginas:</strong> o Microsoft Clarity registra cliques, rolagem, páginas visitadas e gravações da navegação, para entendermos o que melhorar. O que você digita nos formulários aparece escondido.',
         '<strong>Anúncios:</strong> o Google AdSense recebe o endereço IP, os dados do navegador, o endereço da página e identificadores guardados em cookies, para escolher, mostrar e medir os anúncios.',
         '<strong>Contato:</strong> o formulário só monta uma mensagem no seu WhatsApp ou e-mail. Nada fica guardado no site. Se você enviar, usamos a conversa para responder.',
         '<strong>Caixa “Que site você quer criar?”:</strong> o texto vai para a Tauá, o nosso criador de sites, em app.tauatech.com.',
       ] },
       { titulo: 'Cookies e anúncios', textos: [
-        'O Clarity e o AdSense são carregados quando você abre o site e guardam cookies no seu navegador.',
+        'O Clarity e o AdSense são carregados quando você abre o site e guardam cookies no seu navegador. Na Europa, isso depende da sua escolha.',
+        '<strong>Na Europa:</strong> no Espaço Econômico Europeu, no Reino Unido e na Suíça, uma mensagem do Google pede o seu consentimento. O Clarity só é carregado se você aceitar. Se você recusar, os anúncios não são personalizados. Para mudar a escolha, use a opção de privacidade e cookies nas páginas com anúncios.',
         `Fornecedores terceiros, inclusive o Google, usam cookies para mostrar anúncios com base nas suas visitas anteriores a este e a outros sites. Os cookies de publicidade permitem que o Google e os parceiros dele mostrem anúncios com base nessas visitas. Veja ${a(GOOGLE, 'como o Google usa os dados')}.`,
       ], itens: [
         `Para desativar os anúncios personalizados do Google, use as ${a(PREFERENCIAS, 'configurações de anúncios')}.`,
@@ -51,18 +52,19 @@ export const privacidade: Record<Idioma, Politica> = {
   en: {
     titulo: 'Privacy policy',
     descricao: 'What data the TauáTech website uses, why, who it is shared with and how you can refuse cookies or ask for your data to be deleted.',
-    data: 'Last updated: December 26, 2026',
+    data: 'Last updated: December 28, 2026',
     intro: `This policy covers the website tauatech.com, run by ${quem} (Brazil). It follows the Brazilian data protection law (LGPD, Law 13,709/2018). For any privacy question, write to ${email}.`,
     secoes: [
       { titulo: 'What data we use', itens: [
-        '<strong>Access:</strong> our server and Cloudflare receive your IP address and browser details, to deliver and protect the pages.',
+        '<strong>Access:</strong> our server and Cloudflare receive your IP address and browser details, to deliver and protect the pages. Cloudflare also tells us the country of the visit, so we know when to ask for consent.',
         '<strong>Page use:</strong> Microsoft Clarity records clicks, scrolling, pages visited and recordings of the visit, so we can see what to improve. What you type in forms is hidden.',
         '<strong>Ads:</strong> Google AdSense receives your IP address, browser details, the page address and identifiers stored in cookies, to choose, show and measure ads.',
         '<strong>Contact:</strong> the form only prepares a message in your WhatsApp or email. Nothing is stored on the website. If you send it, we use the conversation to reply.',
         '<strong>“What website do you want to create?” box:</strong> the text goes to Tauá, our website builder, at app.tauatech.com.',
       ] },
       { titulo: 'Cookies and ads', textos: [
-        'Clarity and AdSense load when you open the website and store cookies in your browser.',
+        'Clarity and AdSense load when you open the website and store cookies in your browser. In Europe, this depends on your choice.',
+        '<strong>In Europe:</strong> in the European Economic Area, the United Kingdom and Switzerland, a message from Google asks for your consent. Clarity only loads if you accept. If you refuse, ads are not personalized. To change your choice, use the privacy and cookie settings option on the pages with ads.',
         `Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this and other websites. Advertising cookies enable Google and its partners to serve ads based on those visits. See ${a(GOOGLE, 'how Google uses data')}.`,
       ], itens: [
         `To turn off personalized ads from Google, use ${a(PREFERENCIAS, 'Ads Settings')}.`,
@@ -86,18 +88,19 @@ export const privacidade: Record<Idioma, Politica> = {
   es: {
     titulo: 'Política de privacidad',
     descricao: 'Qué datos usa el sitio de TauáTech, para qué, con quién los comparte y cómo puedes rechazar las cookies o pedir su eliminación.',
-    data: 'Última actualización: 26 de diciembre de 2026',
+    data: 'Última actualización: 28 de diciembre de 2026',
     intro: `Esta política se aplica al sitio tauatech.com, de ${quem} (Brasil). Sigue la ley brasileña de protección de datos (LGPD, Ley 13.709/2018). Para hablar de privacidad, escribe a ${email}.`,
     secoes: [
       { titulo: 'Qué datos usamos', itens: [
-        '<strong>Acceso:</strong> nuestro servidor y Cloudflare reciben tu dirección IP y los datos del navegador, para entregar y proteger las páginas.',
+        '<strong>Acceso:</strong> nuestro servidor y Cloudflare reciben tu dirección IP y los datos del navegador, para entregar y proteger las páginas. Cloudflare también informa el país de la visita, para saber cuándo pedir consentimiento.',
         '<strong>Uso de las páginas:</strong> Microsoft Clarity registra clics, desplazamiento, páginas visitadas y grabaciones de la navegación, para saber qué mejorar. Lo que escribes en los formularios aparece oculto.',
         '<strong>Anuncios:</strong> Google AdSense recibe la dirección IP, los datos del navegador, la dirección de la página e identificadores guardados en cookies, para elegir, mostrar y medir los anuncios.',
         '<strong>Contacto:</strong> el formulario solo prepara un mensaje en tu WhatsApp o correo. Nada queda guardado en el sitio. Si lo envías, usamos la conversación para responder.',
         '<strong>Caja “¿Qué sitio quieres crear?”:</strong> el texto va a Tauá, nuestro creador de sitios, en app.tauatech.com.',
       ] },
       { titulo: 'Cookies y anuncios', textos: [
-        'Clarity y AdSense se cargan cuando abres el sitio y guardan cookies en tu navegador.',
+        'Clarity y AdSense se cargan cuando abres el sitio y guardan cookies en tu navegador. En Europa, esto depende de tu elección.',
+        '<strong>En Europa:</strong> en el Espacio Económico Europeo, el Reino Unido y Suiza, un mensaje de Google pide tu consentimiento. Clarity solo se carga si aceptas. Si lo rechazas, los anuncios no son personalizados. Para cambiar tu elección, usa la opción de privacidad y cookies en las páginas con anuncios.',
         `Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este y a otros sitios. Las cookies de publicidad permiten que Google y sus socios muestren anuncios según esas visitas. Mira ${a(GOOGLE, 'cómo usa Google los datos')}.`,
       ], itens: [
         `Para desactivar los anuncios personalizados de Google, usa la ${a(PREFERENCIAS, 'configuración de anuncios')}.`,
