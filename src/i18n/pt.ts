@@ -126,7 +126,7 @@ export const pt = {
       {
         id: 'arquivos',
         titulo: 'Volta à versão anterior',
-        texto: 'Quando um arquivo é trocado ou excluído, o painel guarda a versão de antes por até 30 dias.',
+        texto: 'Quando um arquivo é trocado ou excluído pelo painel, a versão de antes fica guardada por até 30 dias.',
         alt: 'Lista de versões anteriores de arquivos de um site, cada uma com um botão para restaurar.',
       },
     ],

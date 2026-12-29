@@ -126,7 +126,7 @@ export const en: Textos = {
       {
         id: 'arquivos',
         titulo: 'Back to the previous version',
-        texto: 'When a file is replaced or deleted, the panel keeps the earlier version for up to 30 days.',
+        texto: 'When a file is replaced or deleted in the panel, the earlier version is kept for up to 30 days.',
         alt: 'List of previous versions of a website’s files, each with a restore button.',
       },
     ],

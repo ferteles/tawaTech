@@ -126,7 +126,7 @@ export const es: Textos = {
       {
         id: 'arquivos',
         titulo: 'Vuelta a la versión anterior',
-        texto: 'Cuando un archivo se reemplaza o se elimina, el panel guarda la versión anterior hasta 30 días.',
+        texto: 'Cuando un archivo se reemplaza o se elimina desde el panel, la versión anterior se guarda hasta 30 días.',
         alt: 'Lista de versiones anteriores de los archivos de un sitio, cada una con un botón para restaurar.',
       },
     ],
