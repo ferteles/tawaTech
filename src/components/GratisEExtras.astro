@@ -19,7 +19,7 @@ const { criar } = usar(Astro.url).t;
       <ul>
         {g.extras.map((e) => (
           <li>
-            <div><h4>{e.nome}</h4><p>{e.texto}</p></div>
+            <div><h4>{e.nome}</h4>{'preco' in e && <p class="valor">{e.preco}</p>}<p>{e.texto}</p></div>
             <a class="bt bt--vazado" href="#contato" data-assunto={e.assunto}>{e.botao}</a>
           </li>
         ))}
@@ -45,6 +45,7 @@ const { criar } = usar(Astro.url).t;
   .extras li { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px 32px; align-items: center; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--linha); }
   h4 { font-size: 21px; line-height: 1.25; }
   li p { margin-top: 6px; color: var(--chumbo); font-size: 16px; }
+  li .valor { color: var(--carmim); font-weight: 700; font-size: 18px; }
   .extras .bt { padding-inline: 14px; }
   @media (max-width: 1100px) { .extras li { grid-template-columns: minmax(0, 1fr); } .extras .bt { justify-self: start; padding-inline: 24px; } }
   @media (max-width: 860px) { .grade { grid-template-columns: minmax(0, 1fr); } }

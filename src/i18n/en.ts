@@ -52,7 +52,7 @@ export const en: Textos = {
     extrasLead: 'Your website is ready and you want to go further. Get one or all of them, and know the price first.',
     extras: [
       { nome: 'Your domain', texto: 'Your website opens at your company address, like www.yourcompany.com.', botao: 'I want my domain', assunto: 'Connect my domain' },
-      { nome: 'Website online', texto: 'We publish it on TauáTech’s server, so you don’t have to deal with hosting.', botao: 'Put my website online', assunto: 'Put my website online' },
+      { nome: 'Website online', preco: 'R$ 20 per month or R$ 200 per year', texto: 'We publish it on TauáTech’s server, so you don’t have to deal with hosting.', botao: 'Put my website online', assunto: 'Put my website online' },
       { nome: 'Custom change', texto: 'What the builder doesn’t do: a specific feature, a different form, a link to another program.', botao: 'I want a change', assunto: 'A change to my website' },
     ],
     chamada: 'Just need a simple website?',
