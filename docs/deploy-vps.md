@@ -67,6 +67,27 @@ docker exec tauatech-site_app wget -S -q --spider http://127.0.0.1/servicos
 
 Tem que responder `200 OK`.
 
+### Formulário de contato
+
+O botão "Mandar por e-mail" envia pelo servidor de e-mail da VPS. No painel, abra o projeto, acrescente estas linhas ao `.env` e use **Aplicar compose / .env**:
+
+```
+SMTP_USER=conta@tauatech.com
+SMTP_PASS=senha-da-conta
+```
+
+Use uma conta só para isso, como `site@tauatech.com`, para não deixar aqui a senha da caixa principal. Se a senha tiver `$` ou `#`, ponha entre aspas simples.
+
+Também dá para mudar `SMTP_HOST` (padrão `mail.tauatech.com`), `SMTP_PORT` (`587`), `SMTP_FROM` (a própria conta) e `CONTATO_PARA` (`falecom@tauatech.com`).
+
+Confira:
+
+```bash
+docker logs tauatech-site_app 2>&1 | grep contato
+```
+
+Tem que aparecer `envio por mail.tauatech.com:587`. Sem usuário e senha, o site funciona igual, mas o formulário avisa que não deu para enviar e oferece o WhatsApp.
+
 ## 3. Mudar o DNS na Cloudflare
 
 **Antes, anote os valores atuais** de `tauatech.com` e `www`. São eles que trazem o site de volta para a Vercel, se precisar.

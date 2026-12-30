@@ -1,4 +1,4 @@
-# Só entrega os arquivos do site. O HTTPS e o Strict-Transport-Security ficam com o caddy-proxy,
+# Entrega os arquivos do site e passa o formulário de contato para servidor/contato.mjs. O HTTPS e o Strict-Transport-Security ficam com o caddy-proxy,
 # configurado pelo painel da VPS.
 {
 	admin off
@@ -19,7 +19,7 @@
 
 	# arquivos com o hash no nome nunca mudam; o resto é conferido a cada visita
 	@fixos path /_astro/*
-	@outros not path /_astro/*
+	@outros not path /_astro/* /api/*
 	header @fixos Cache-Control "public, max-age=31536000, immutable"
 	header @outros Cache-Control "public, max-age=0, must-revalidate"
 	# só a Cloudflare lê este: com a regra de cache ligada (docs/deploy-vps.md), ela guarda as páginas por 5 minutos
@@ -38,6 +38,8 @@
 	redir @html {re.html.1}{http.request.uri.prefixed_query} permanent
 	@barra path_regexp barra ^(/[^/\\].*)/$
 	redir @barra {re.barra.1}{http.request.uri.prefixed_query} permanent
+
+	reverse_proxy /api/contato 127.0.0.1:3001
 
 	try_files {path} {path}.html
 	file_server

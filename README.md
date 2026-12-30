@@ -28,6 +28,8 @@ O português fica na raiz; os outros idiomas, em `/en` e `/es`. Para mudar um te
 
 As cores seguem o manual da marca v1.1. Nos botões usamos o Carmim (`#C4001A`), porque o texto branco sobre o Vermelho Tauá (`#FF0000`) fica abaixo do contraste mínimo.
 
+O formulário de contato envia por e-mail direto do site: `servidor/contato.mjs` roda no mesmo container e manda para `falecom@tauatech.com`. O usuário e a senha do e-mail ficam no `.env` da VPS ([docs/deploy-vps.md](docs/deploy-vps.md#formulário-de-contato)). Para testar aqui, crie um `.env` igual e rode `npm run contato` junto com `npm run dev`.
+
 O site usa o Microsoft Clarity (`src/data/clarity.ts`), no mesmo projeto do app Tauá, e o Google AdSense com anúncios automáticos (`src/data/anuncios.ts`). Os dois só rodam em `tauatech.com`. Mudou o que eles fazem? Atualize a política (`src/data/privacidade.ts`).
 
 No Espaço Econômico Europeu, no Reino Unido e na Suíça, o AdSense mostra uma mensagem de consentimento, que se edita na conta em **Privacidade e mensagens**. Lá, o Clarity só carrega depois do aceite, e para isso o modo de consentimento precisa estar ligado para análise nas configurações da mensagem. Nos outros países, os dois carregam sem aviso.

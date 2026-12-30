@@ -17,5 +17,9 @@ export const NOVO_SITE = `${APP}sites/new`;
 /** Link do WhatsApp com a mensagem já escrita. */
 export const linkWhatsApp = (mensagem: string) => `https://wa.me/${empresa.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 
+/** Telegram e Signal no mesmo número. Eles não aceitam mensagem já escrita no link. */
+export const linkTelegram = `https://t.me/+${empresa.whatsapp}`;
+export const linkSignal = `https://signal.me/#p/+${empresa.whatsapp}`;
+
 /** Conta do Google AdSense: a meta tag no Base.astro e o /ads.txt confirmam que o site é nosso. */
 export const ADSENSE = 'pub-5888892627677961';

@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { empresa, linkWhatsApp, APP } from '../data/empresa';
+import { empresa, linkSignal, linkTelegram, linkWhatsApp, APP } from '../data/empresa';
 import { montarMensagem } from '../data/mensagem';
 import { usar } from '../i18n';
 
@@ -27,6 +27,8 @@ const { t, servico, secao, privacidade } = usar(Astro.url);
       <div>
         <h2>{t.rodape.contato}</h2>
         <a class="traco" href={linkWhatsApp(montarMensagem(t.contato))} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="traco" href={linkTelegram} target="_blank" rel="noopener">Telegram</a>
+        <a class="traco" href={linkSignal} target="_blank" rel="noopener">Signal</a>
         <!--email_off--><a class="traco" href={`mailto:${empresa.email}`}>{t.rodape.email}</a><!--/email_off-->
       </div>
     </div>

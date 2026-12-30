@@ -9,12 +9,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "contato": "node --env-file-if-exists=.env servidor/contato.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource/anonymous-pro": "^6.0.0",
     "astro": "^7.4.1",
+    "nodemailer": "^11.4.1",
     "sharp": "^0.35.6"
   }
 }

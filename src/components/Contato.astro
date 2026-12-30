@@ -1,6 +1,8 @@
 ---
+import IconeSignal from './IconeSignal.astro';
+import IconeTelegram from './IconeTelegram.astro';
 import IconeWhatsApp from './IconeWhatsApp.astro';
-import { empresa, linkWhatsApp } from '../data/empresa';
+import { empresa, linkSignal, linkTelegram, linkWhatsApp } from '../data/empresa';
 import { montarMensagem } from '../data/mensagem';
 import { usar } from '../i18n';
 
@@ -10,7 +12,7 @@ const { t } = usar(Astro.url);
 const c = t.contato;
 const inicial = linkWhatsApp(montarMensagem(c, assunto));
 const assuntosSite = [...t.gratis.extras.map((e) => e.assunto), c.duvidaSite];
-const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto: c.projeto, assuntoEmail: c.assuntoEmail });
+const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto: c.projeto, assuntoEmail: c.assuntoEmail, email: c.email, enviar: c.enviar, enviando: c.enviando, enviada: c.enviada });
 ---
 <section class="vermelho sec" id="contato">
   <div class="w">
@@ -18,7 +20,11 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
       <h2>{c.titulo}</h2>
       <p class="lead">{c.lead}</p>
       <ul>
-        <li><a href={inicial} target="_blank" rel="noopener" aria-label={`WhatsApp ${empresa.telefone}`}>{empresa.telefone}</a></li>
+        <li class="apps">
+          <a href={inicial} target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><IconeWhatsApp /></a>
+          <a href={linkTelegram} target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><IconeTelegram /></a>
+          <a href={linkSignal} target="_blank" rel="noopener" aria-label="Signal" title="Signal"><IconeSignal /></a>
+        </li>
         <li><!--email_off--><a href={`mailto:${empresa.email}`}>{empresa.email}</a><!--/email_off--></li>
       </ul>
     </div>
@@ -32,10 +38,17 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
           ))}
         </select>
       </label>
-      <label for="nome">{c.nome}<input id="nome" autocomplete="name" /></label>
-      <label for="mensagem">{c.mensagem}<textarea id="mensagem" placeholder={c.exemplo}></textarea></label>
+      <label for="nome">{c.nome}<input id="nome" autocomplete="name" maxlength="120" /></label>
+      <label for="mensagem">{c.mensagem}<textarea id="mensagem" placeholder={c.exemplo} maxlength="5000" required></textarea></label>
       <a class="bt" id="por-whatsapp" href={inicial} target="_blank" rel="noopener"><IconeWhatsApp />{c.whatsapp}</a>
-      <!--email_off--><a class="bt bt--vazado" id="por-email" href={`mailto:${empresa.email}`}>{c.email}</a><!--/email_off-->
+      <!--email_off--><label for="seu-email" hidden>{c.seuEmail}<input id="seu-email" type="email" autocomplete="email" placeholder={c.exemploEmail} maxlength="254" required /></label><!--/email_off-->
+      {/* isca para robôs: quem usa o site não vê nem alcança este campo */}
+      <div class="isca" aria-hidden="true"><input id="site" tabindex="-1" autocomplete="off" /></div>
+      <button class="bt bt--vazado" id="por-email" type="button">{c.email}</button>
+      <div role="status">
+        <p id="enviada" hidden></p>
+        <p id="falhou" hidden>{c.falhou} <!--email_off--><a id="abrir-email" href={`mailto:${empresa.email}`}>{c.abrirEmail}</a><!--/email_off-->.</p>
+      </div>
       <small>{c.aviso}</small>
     </form>
   </div>
@@ -46,10 +59,21 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
   .lead { color: #fff; }
   .w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px 72px; align-items: start; }
   ul { margin-top: 32px; }
-  ul a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: clamp(18px, 1.7vw, 23px); text-underline-offset: 6px; overflow-wrap: anywhere; }
-  form { display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); background: var(--branco); color: var(--grafite); }
+  li:not(.apps) a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: clamp(18px, 1.7vw, 23px); text-underline-offset: 6px; overflow-wrap: anywhere; }
+  .apps { display: flex; gap: 16px; margin: 0 0 12px -6px; }
+  .apps a { display: grid; place-items: center; width: 44px; height: 44px; }
+  .apps a:hover { background: var(--carmim-escuro); }
+  .apps :global(svg) { width: 32px; height: 32px; }
+  /* o desenho do WhatsApp tem folga em volta */
+  .apps a:first-child :global(svg) { scale: 1.3; }
+  form { position: relative; display: grid; gap: 20px; padding: clamp(20px, 3vw, 40px); background: var(--branco); color: var(--grafite); }
   form :focus-visible { outline-color: var(--carmim); }
   label { display: grid; gap: 6px; font-weight: 700; font-size: 16px; }
+  label[hidden] { display: none; }
+  .isca { position: absolute; left: -9999px; }
+  button:disabled { opacity: 0.6; cursor: progress; }
+  [role='status']:not(:has(p:not([hidden]))) { display: none; }
+  [role='status'] p { padding-left: 14px; border-left: 4px solid var(--carmim); font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
   input, select, textarea {
     width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--campo); border-radius: 0;
     background: var(--gelo); color: var(--grafite); font-family: inherit; font-size: 17px; line-height: 1.4;
@@ -63,21 +87,67 @@ const textos = JSON.stringify({ ola: c.ola, sou: c.sou, sobre: c.sobre, projeto:
 <script>
   import { montarMensagem, type TextosMensagem } from '../data/mensagem';
 
+  type Textos = TextosMensagem & Record<'email' | 'enviar' | 'enviando' | 'enviada', string>;
+
   const form = document.getElementById('form-contato') as HTMLFormElement;
   const campo = (id: string) => document.getElementById(id) as HTMLInputElement;
   const { whatsapp, email } = form.dataset;
-  const textos: TextosMensagem = JSON.parse(form.dataset.textos!);
+  const textos: Textos = JSON.parse(form.dataset.textos!);
+  const porEmail = document.getElementById('por-email') as HTMLButtonElement;
+  const seuEmail = campo('seu-email');
+  const rotuloEmail = seuEmail.labels![0];
+  const enviada = document.getElementById('enviada')!;
+  const falhou = document.getElementById('falhou')!;
+  const aberta = Date.now();
 
   function montar() {
     const assunto = campo('assunto').value;
     const mensagem = montarMensagem(textos, assunto, campo('nome').value.trim(), campo('mensagem').value.trim());
     (document.getElementById('por-whatsapp') as HTMLAnchorElement).href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensagem)}`;
-    (document.getElementById('por-email') as HTMLAnchorElement).href =
+    (document.getElementById('abrir-email') as HTMLAnchorElement).href =
       `mailto:${email}?subject=${encodeURIComponent(assunto || textos.assuntoEmail)}&body=${encodeURIComponent(mensagem)}`;
+  }
+
+  /** Manda pelo servidor do site (servidor/contato.mjs). */
+  async function enviar() {
+    if (porEmail.disabled || ![campo('mensagem'), seuEmail].every((c) => c.reportValidity())) return;
+    enviada.hidden = falhou.hidden = true;
+    porEmail.disabled = true;
+    porEmail.textContent = textos.enviando;
+    const para = seuEmail.value.trim();
+    const ok = await fetch('/api/contato', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        assunto: campo('assunto').value, nome: campo('nome').value, mensagem: campo('mensagem').value, email: para,
+        site: campo('site').value, pagina: location.pathname, ms: Date.now() - aberta,
+      }),
+      signal: AbortSignal.timeout(45_000),
+    }).then((r) => r.status === 204, () => false);
+    porEmail.disabled = false;
+    porEmail.textContent = ok ? textos.email : textos.enviar;
+    if (ok) {
+      campo('mensagem').value = '';
+      rotuloEmail.hidden = true;
+      enviada.textContent = textos.enviada.replace('{x}', () => para);
+      montar();
+    }
+    (ok ? enviada : falhou).hidden = false;
   }
 
   form.addEventListener('input', montar);
   form.addEventListener('submit', (e) => e.preventDefault());
+  // o primeiro clique abre o campo do e-mail; o segundo envia
+  porEmail.addEventListener('click', () => {
+    if (!rotuloEmail.hidden) return void enviar();
+    enviada.hidden = true;
+    rotuloEmail.hidden = false;
+    porEmail.textContent = textos.enviar;
+    seuEmail.focus();
+  });
+  seuEmail.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); enviar(); }
+  });
   // botões da página que já escolhem o assunto
   document.addEventListener('click', (e) => {
     const link = (e.target as Element).closest<HTMLElement>('[data-assunto]');

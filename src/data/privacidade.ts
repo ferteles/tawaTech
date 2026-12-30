@@ -16,14 +16,14 @@ export const privacidade: Record<Idioma, Politica> = {
   pt: {
     titulo: 'Política de privacidade',
     descricao: 'Quais dados o site da TauáTech usa, para quê, com quem compartilha e como você pode recusar cookies ou pedir a exclusão.',
-    data: 'Última atualização: 28 de dezembro de 2026',
+    data: 'Última atualização: 30 de dezembro de 2026',
     intro: `Esta política vale para o site tauatech.com, da ${quem}. Ela segue a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018). Para falar sobre privacidade, escreva para ${email}.`,
     secoes: [
       { titulo: 'Quais dados usamos', itens: [
         '<strong>Acesso:</strong> o nosso servidor e a Cloudflare recebem o seu endereço IP e os dados do navegador, para entregar e proteger as páginas. A Cloudflare também informa o país da visita, para sabermos quando pedir consentimento.',
         '<strong>Uso das páginas:</strong> o Microsoft Clarity registra cliques, rolagem, páginas visitadas e gravações da navegação, para entendermos o que melhorar. O que você digita nos formulários aparece escondido.',
         '<strong>Anúncios:</strong> o Google AdSense recebe o endereço IP, os dados do navegador, o endereço da página e identificadores guardados em cookies, para escolher, mostrar e medir os anúncios.',
-        '<strong>Contato:</strong> o formulário só monta uma mensagem no seu WhatsApp ou e-mail. Nada fica guardado no site. Se você enviar, usamos a conversa para responder.',
+        '<strong>Contato:</strong> pelo WhatsApp, o formulário só abre a mensagem pronta no seu aplicativo. Por e-mail, o site nos envia o que você escreveu: nome, e-mail, assunto e mensagem. Nada fica guardado no site, e usamos a conversa para responder. Para barrar abusos, o endereço IP fica alguns minutos na memória do servidor.',
         '<strong>Caixa “Que site você quer criar?”:</strong> o texto vai para a Tauá, o nosso criador de sites, em app.tauatech.com.',
       ] },
       { titulo: 'Cookies e anúncios', textos: [
@@ -41,7 +41,7 @@ export const privacidade: Record<Idioma, Politica> = {
       { titulo: 'Por quanto tempo', itens: [
         'Clarity: gravações por 30 dias; gravações marcadas ou de amostra, cliques e mapas de calor por 9 meses.',
         'Anúncios: nos prazos do Google. Nós recebemos só relatórios somados, sem identificar pessoas.',
-        'Conversas por WhatsApp ou e-mail: enquanto forem necessárias para o atendimento ou o contrato, ou até você pedir a exclusão, salvo quando a lei exigir guardar.',
+        'Conversas por WhatsApp, Telegram, Signal ou e-mail: enquanto forem necessárias para o atendimento ou o contrato, ou até você pedir a exclusão, salvo quando a lei exigir guardar.',
       ] },
       { titulo: 'Seus direitos', textos: [
         `Você pode pedir, sem custo, a confirmação de que usamos os seus dados, o acesso a eles, a correção, a exclusão, a portabilidade e informações sobre o compartilhamento, e pode se opor a um uso. Escreva para ${email}. Respondemos em até 15 dias. Se não ficar satisfeito, você pode reclamar à ${a('https://www.gov.br/anpd', 'ANPD')}.`,
@@ -52,14 +52,14 @@ export const privacidade: Record<Idioma, Politica> = {
   en: {
     titulo: 'Privacy policy',
     descricao: 'What data the TauáTech website uses, why, who it is shared with and how you can refuse cookies or ask for your data to be deleted.',
-    data: 'Last updated: December 28, 2026',
+    data: 'Last updated: December 30, 2026',
     intro: `This policy covers the website tauatech.com, run by ${quem} (Brazil). It follows the Brazilian data protection law (LGPD, Law 13,709/2018). For any privacy question, write to ${email}.`,
     secoes: [
       { titulo: 'What data we use', itens: [
         '<strong>Access:</strong> our server and Cloudflare receive your IP address and browser details, to deliver and protect the pages. Cloudflare also tells us the country of the visit, so we know when to ask for consent.',
         '<strong>Page use:</strong> Microsoft Clarity records clicks, scrolling, pages visited and recordings of the visit, so we can see what to improve. What you type in forms is hidden.',
         '<strong>Ads:</strong> Google AdSense receives your IP address, browser details, the page address and identifiers stored in cookies, to choose, show and measure ads.',
-        '<strong>Contact:</strong> the form only prepares a message in your WhatsApp or email. Nothing is stored on the website. If you send it, we use the conversation to reply.',
+        '<strong>Contact:</strong> on WhatsApp, the form only opens the message ready in your app. By email, the website sends us what you wrote: name, email, subject and message. Nothing is stored on the website, and we use the conversation to reply. To block abuse, the IP address stays in the server’s memory for a few minutes.',
         '<strong>“What website do you want to create?” box:</strong> the text goes to Tauá, our website builder, at app.tauatech.com.',
       ] },
       { titulo: 'Cookies and ads', textos: [
@@ -77,7 +77,7 @@ export const privacidade: Record<Idioma, Politica> = {
       { titulo: 'For how long', itens: [
         'Clarity: recordings for 30 days; favorited or sampled recordings, clicks and heatmaps for 9 months.',
         'Ads: for as long as Google sets. We only receive aggregated reports that do not identify anyone.',
-        'WhatsApp or email conversations: while needed for support or a contract, or until you ask us to delete them, unless the law requires us to keep them.',
+        'WhatsApp, Telegram, Signal or email conversations: while needed for support or a contract, or until you ask us to delete them, unless the law requires us to keep them.',
       ] },
       { titulo: 'Your rights', textos: [
         `Free of charge, you can ask us to confirm that we use your data, to access, correct, delete or port it, and to tell you who it is shared with. You can also object to a use. Write to ${email}. We reply within 15 days. If you are not satisfied, you can complain to the ${a('https://www.gov.br/anpd', 'ANPD')}, the Brazilian data protection authority.`,
@@ -88,14 +88,14 @@ export const privacidade: Record<Idioma, Politica> = {
   es: {
     titulo: 'Política de privacidad',
     descricao: 'Qué datos usa el sitio de TauáTech, para qué, con quién los comparte y cómo puedes rechazar las cookies o pedir su eliminación.',
-    data: 'Última actualización: 28 de diciembre de 2026',
+    data: 'Última actualización: 30 de diciembre de 2026',
     intro: `Esta política se aplica al sitio tauatech.com, de ${quem} (Brasil). Sigue la ley brasileña de protección de datos (LGPD, Ley 13.709/2018). Para hablar de privacidad, escribe a ${email}.`,
     secoes: [
       { titulo: 'Qué datos usamos', itens: [
         '<strong>Acceso:</strong> nuestro servidor y Cloudflare reciben tu dirección IP y los datos del navegador, para entregar y proteger las páginas. Cloudflare también informa el país de la visita, para saber cuándo pedir consentimiento.',
         '<strong>Uso de las páginas:</strong> Microsoft Clarity registra clics, desplazamiento, páginas visitadas y grabaciones de la navegación, para saber qué mejorar. Lo que escribes en los formularios aparece oculto.',
         '<strong>Anuncios:</strong> Google AdSense recibe la dirección IP, los datos del navegador, la dirección de la página e identificadores guardados en cookies, para elegir, mostrar y medir los anuncios.',
-        '<strong>Contacto:</strong> el formulario solo prepara un mensaje en tu WhatsApp o correo. Nada queda guardado en el sitio. Si lo envías, usamos la conversación para responder.',
+        '<strong>Contacto:</strong> por WhatsApp, el formulario solo abre el mensaje listo en tu aplicación. Por correo, el sitio nos envía lo que escribiste: nombre, correo, asunto y mensaje. Nada queda guardado en el sitio, y usamos la conversación para responder. Para frenar abusos, la dirección IP queda unos minutos en la memoria del servidor.',
         '<strong>Caja “¿Qué sitio quieres crear?”:</strong> el texto va a Tauá, nuestro creador de sitios, en app.tauatech.com.',
       ] },
       { titulo: 'Cookies y anuncios', textos: [
@@ -113,7 +113,7 @@ export const privacidade: Record<Idioma, Politica> = {
       { titulo: 'Por cuánto tiempo', itens: [
         'Clarity: grabaciones por 30 días; grabaciones marcadas o de muestra, clics y mapas de calor por 9 meses.',
         'Anuncios: en los plazos de Google. Solo recibimos informes agregados, que no identifican a nadie.',
-        'Conversaciones por WhatsApp o correo: mientras sean necesarias para la atención o el contrato, o hasta que pidas eliminarlas, salvo que la ley exija guardarlas.',
+        'Conversaciones por WhatsApp, Telegram, Signal o correo: mientras sean necesarias para la atención o el contrato, o hasta que pidas eliminarlas, salvo que la ley exija guardarlas.',
       ] },
       { titulo: 'Tus derechos', textos: [
         `Puedes pedir, sin costo, la confirmación de que usamos tus datos, el acceso, la corrección, la eliminación, la portabilidad e información sobre con quién los compartimos, y puedes oponerte a un uso. Escribe a ${email}. Respondemos en un máximo de 15 días. Si no quedas conforme, puedes reclamar ante la ${a('https://www.gov.br/anpd', 'ANPD')}, la autoridad brasileña.`,
